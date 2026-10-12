@@ -19,7 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   isResetting,
 }) => {
   return (
-    <header className="h-16 px-6 bg-slate-950/95 border-b border-slate-800 flex items-center justify-between sticky top-0 z-40 backdrop-blur-md">
+    <header className="min-h-16 px-6 py-2.5 bg-slate-950/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-40 backdrop-blur-md">
       {/* Brand & Tracks */}
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2.5">
