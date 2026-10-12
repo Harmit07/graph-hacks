@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import cytoscape from 'cytoscape';
-import { ZoomIn, ZoomOut, Maximize2, RefreshCw } from 'lucide-react';
+import { ZoomInIcon, ZoomOutIcon, FitIcon, RotateIcon } from './LinearIcons';
 import type { GraphData } from '../types';
 
 interface GraphCanvasProps {
@@ -255,28 +255,28 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
               className="p-1 rounded-md text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
               title="Zoom In"
             >
-              <ZoomIn className="w-3.5 h-3.5" />
+              <ZoomInIcon size={13} />
             </button>
             <button
               onClick={handleZoomOut}
               className="p-1 rounded-md text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
               title="Zoom Out"
             >
-              <ZoomOut className="w-3.5 h-3.5" />
+              <ZoomOutIcon size={13} />
             </button>
             <button
               onClick={handleFit}
               className="p-1 rounded-md text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
               title="Fit to Screen"
             >
-              <Maximize2 className="w-3.5 h-3.5" />
+              <FitIcon size={13} />
             </button>
             <button
               onClick={handleResetLayout}
               className="p-1 rounded-md text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
               title="Re-layout"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RotateIcon size={13} />
             </button>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Zap, Play, RefreshCw } from 'lucide-react';
+import { GaugeIcon, PlayScenarioIcon, RotateIcon, CloseIcon } from './LinearIcons';
 import type { BenchmarkResult } from '../types';
 
 interface BenchmarkModalProps {
@@ -33,24 +33,24 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4 animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-in fade-in duration-150">
       <div className="linear-surface-elevated rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col border border-white/10">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 bg-[#101114] border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 bg-amber-500/10 rounded-lg border border-amber-500/20 text-amber-400">
-              <Zap className="w-4 h-4" />
+            <div className="p-1.5 bg-white/[0.04] rounded-lg border border-white/[0.08] text-amber-400">
+              <GaugeIcon size={14} />
             </div>
             <div>
               <h3 className="text-xs font-semibold text-[#f7f8f8]">Concurrency Benchmark</h3>
-              <p className="text-[11px] text-[#8a8f98]">Measured latency across parallel tenant graphs</p>
+              <p className="text-[11px] text-[#8a8f98]">Throughput & Latency Profile across Parallel Tenant Graphs</p>
             </div>
           </div>
           <button
             onClick={onClose}
             className="p-1 text-[#8a8f98] hover:text-[#f7f8f8] rounded-md hover:bg-white/[0.05] transition cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <CloseIcon size={14} />
           </button>
         </div>
 
@@ -59,7 +59,7 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
           {/* Controls */}
           <div className="grid grid-cols-2 gap-3 p-3 bg-[#08090a] border border-white/[0.06] rounded-lg">
             <div>
-              <label className="text-[11px] text-[#8a8f98] font-medium block mb-1">Parallel Agents (N):</label>
+              <label className="text-[11px] text-[#8a8f98] font-medium block mb-1">Parallel Swarm Clients (N):</label>
               <input
                 type="number"
                 min={2}
@@ -89,12 +89,12 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
           >
             {loading ? (
               <>
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                <RotateIcon size={13} className="animate-spin" />
                 <span>Benchmarking FalkorDB Multi-Tenant Graphs...</span>
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5 fill-white" />
+                <PlayScenarioIcon size={11} className="fill-white" />
                 <span>Run Concurrency Benchmark</span>
               </>
             )}
@@ -139,11 +139,11 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
                   <span className="text-[#f7f8f8]">{result.latency_ms.p99} ms</span>
                 </div>
                 <div className="flex justify-between text-[#8a8f98]">
-                  <span>Total Time:</span>
+                  <span>Total Elapsed Time:</span>
                   <span className="text-[#f7f8f8]">{result.total_time_seconds} s</span>
                 </div>
                 <div className="flex justify-between text-[#8a8f98] pt-1 border-t border-white/[0.04] text-[10px]">
-                  <span>Artifact Saved:</span>
+                  <span>Benchmark Artifact:</span>
                   <span className="text-[#8b95e8]">benchmark_results.json</span>
                 </div>
               </div>

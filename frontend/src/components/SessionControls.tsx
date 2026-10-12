@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { Send, Play, Plus, History, Terminal } from 'lucide-react';
+import { 
+  GitForkIcon, 
+  TerminalIcon, 
+  ArrowRightIcon, 
+  RotateIcon,
+  PriorityUrgentIcon,
+  ClockIcon
+} from './LinearIcons';
 
 interface SessionControlsProps {
   onTriggerAlert: (alertText: string, isSession2?: boolean) => void;
@@ -33,35 +40,37 @@ export const SessionControls: React.FC<SessionControlsProps> = ({
 
   return (
     <div className="linear-surface rounded-xl p-3.5 space-y-3">
-      {/* Top Demo Scenarios Bar */}
+      {/* Top Incident Scenarios & Context Bar */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-        {/* Scenario 1 & 2 Action Buttons */}
+        {/* Incident Trigger Scenarios */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* Step 1 Button (Linear Primary Accent) */}
+          {/* Scenario 1: Fresh Outage */}
           <button
             onClick={handleSession1Demo}
             disabled={isStreaming}
             className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold linear-btn-primary disabled:opacity-50 cursor-pointer active:scale-[0.98]"
+            title="Session 1: Investigates incident from scratch, traverses graph, and recommends runbook"
           >
-            <Play className="w-3 h-3 fill-white shrink-0" />
-            <span>1. Trigger Outage (Session 1)</span>
+            <PriorityUrgentIcon size={13} className="text-white" />
+            <span>Simulate Outage: Stripe Webhooks</span>
           </button>
 
-          {/* Step 2 Button (Linear Secondary Action) */}
+          {/* Scenario 2: Cross-Session Recall */}
           <button
             onClick={handleSession2Demo}
             disabled={isStreaming}
             className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium linear-btn-secondary hover:text-white disabled:opacity-50 cursor-pointer active:scale-[0.98]"
+            title="Session 2: New session with zero memory, recalling prior procedure from FalkorDB graph"
           >
-            <History className="w-3 h-3 text-[#8b95e8] shrink-0" />
-            <span>2. Cross-Session Recall (Session 2)</span>
+            <GitForkIcon size={13} className="text-[#8b95e8]" />
+            <span>Verify Recall: Fresh Session ID</span>
           </button>
         </div>
 
-        {/* Active Session & New Session */}
+        {/* Incident Session Identifier & Reset */}
         <div className="flex items-center justify-end gap-2">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#08090a] border border-white/[0.06] text-[11px] font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#5e6ad2]" />
+          <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#08090a] border border-white/[0.06] text-[11px] font-mono">
+            <ClockIcon size={12} className="text-[#8a8f98]" />
             <span className="text-[#8a8f98]">Session:</span>
             <span className="text-[#d0d6e0] font-medium">{sessionId}</span>
           </div>
@@ -69,22 +78,22 @@ export const SessionControls: React.FC<SessionControlsProps> = ({
           <button
             onClick={onNewSession}
             disabled={isStreaming}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium linear-btn-secondary cursor-pointer"
-            title="Start new session with no chat history to test pure graph memory"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium linear-btn-secondary cursor-pointer"
+            title="Start fresh session with clean context"
           >
-            <Plus className="w-3 h-3" />
+            <RotateIcon size={11} className="text-[#8a8f98]" />
             <span>New Session</span>
           </button>
         </div>
       </div>
 
-      {/* Linear Style Command Input Bar */}
+      {/* Linear Style Command Dispatch Input */}
       <form onSubmit={handleCustomSubmit} className="flex gap-2 pt-1 border-t border-white/[0.06]">
         <div className="relative flex-1 flex items-center">
-          <Terminal className="w-3.5 h-3.5 text-[#62666d] absolute left-3 pointer-events-none" />
+          <TerminalIcon size={13} className="text-[#62666d] absolute left-3 pointer-events-none" />
           <input
             type="text"
-            placeholder="Type incident alert to dispatch agent swarm (e.g. 'stripe webhook retries saturating payment router')..."
+            placeholder="Dispatch alert or query (e.g. 'stripe webhook retries saturating payment router')..."
             value={customAlert}
             onChange={(e) => setCustomAlert(e.target.value)}
             disabled={isStreaming}
@@ -99,8 +108,8 @@ export const SessionControls: React.FC<SessionControlsProps> = ({
           disabled={!customAlert.trim() || isStreaming}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium linear-btn-secondary disabled:opacity-30 cursor-pointer shrink-0"
         >
-          <Send className="w-3 h-3 text-[#8a8f98]" />
-          <span className="hidden sm:inline">Dispatch</span>
+          <span>Dispatch</span>
+          <ArrowRightIcon size={12} />
         </button>
       </form>
     </div>

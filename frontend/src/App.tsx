@@ -8,6 +8,7 @@ import { TaskBoard } from './components/TaskBoard';
 import { SessionControls } from './components/SessionControls';
 import { IsolationModal } from './components/IsolationModal';
 import { BenchmarkModal } from './components/BenchmarkModal';
+import { TerminalIcon, ShieldIcon } from './components/LinearIcons';
 import type { GraphData, AgentStepEvent, MemoryData, TaskItem } from './types';
 
 export function App() {
@@ -258,23 +259,28 @@ export function App() {
             <div className="flex border-b border-white/[0.06] bg-[#101114] px-3 py-2 gap-1.5">
               <button
                 onClick={() => setRightPanelTab('timeline')}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer ${
                   rightPanelTab === 'timeline'
                     ? 'bg-white/[0.08] text-white font-semibold'
                     : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
                 }`}
               >
-                Activity Feed ({steps.length})
+                <TerminalIcon size={12} className={rightPanelTab === 'timeline' ? 'text-[#8b95e8]' : 'text-[#8a8f98]'} />
+                <span>Execution Log</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-white/[0.06] text-[#d0d6e0]">
+                  {steps.length}
+                </span>
               </button>
               <button
                 onClick={() => setRightPanelTab('answer')}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer ${
                   rightPanelTab === 'answer'
                     ? 'bg-white/[0.08] text-white font-semibold'
                     : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
                 }`}
               >
-                <span>Diagnosis & Provenance</span>
+                <ShieldIcon size={12} className={rightPanelTab === 'answer' ? 'text-emerald-400' : 'text-[#8a8f98]'} />
+                <span>Diagnosis & Remediation</span>
                 {finalAnswerEvent && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
               </button>
             </div>

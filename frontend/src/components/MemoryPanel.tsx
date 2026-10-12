@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { Database, Clock, BookOpen, RefreshCw, History } from 'lucide-react';
+import { 
+  DatabaseIcon, 
+  ClockIcon, 
+  BookIcon, 
+  RotateIcon, 
+  GitForkIcon,
+  CheckIcon,
+  LinearAgentAvatar 
+} from './LinearIcons';
 import type { MemoryData } from '../types';
 
 interface MemoryPanelProps {
@@ -13,14 +21,14 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
   if (!memoryData) {
     return (
       <div className="flex items-center justify-center h-full text-[#8a8f98] text-xs linear-surface rounded-xl p-8">
-        Loading FalkorDB memory...
+        Loading FalkorDB memory graph...
       </div>
     );
   }
 
   return (
     <div className="flex flex-col h-full linear-surface rounded-xl overflow-hidden">
-      {/* Linear Tab Switcher Header */}
+      {/* Linear Segmented Tab Switcher */}
       <div className="flex items-center justify-between px-3 py-2 bg-[#101114] border-b border-white/[0.06]">
         <div className="flex items-center gap-1">
           <button
@@ -31,8 +39,8 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                 : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
             }`}
           >
-            <Database className="w-3.5 h-3.5 text-[#eab308]" />
-            <span>Semantic Facts</span>
+            <DatabaseIcon size={12} className="text-[#eab308]" />
+            <span>Semantic Knowledge</span>
             <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-white/[0.06] text-[#d0d6e0]">
               {memoryData.semantic.active_count} active
             </span>
@@ -46,8 +54,8 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                 : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
             }`}
           >
-            <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Procedural Runbooks</span>
+            <BookIcon size={12} className="text-emerald-400" />
+            <span>Runbook Registry</span>
             <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-white/[0.06] text-[#d0d6e0]">
               {memoryData.procedural.count}
             </span>
@@ -61,8 +69,8 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                 : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
             }`}
           >
-            <Clock className="w-3.5 h-3.5 text-[#ec4899]" />
-            <span>Episodic History</span>
+            <ClockIcon size={12} className="text-[#ec4899]" />
+            <span>Audit Lineage</span>
             <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-white/[0.06] text-[#d0d6e0]">
               {memoryData.episodic.count}
             </span>
@@ -73,9 +81,9 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
           <button
             onClick={onRefresh}
             className="p-1 rounded-md text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
-            title="Refresh Memory"
+            title="Sync graph memory"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RotateIcon size={12} />
           </button>
         )}
       </div>
@@ -104,8 +112,9 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                       {fact.id}
                     </span>
                     {fact.is_active ? (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                        Active Truth
+                      <span className="flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        <CheckIcon size={10} />
+                        <span>Active Truth</span>
                       </span>
                     ) : (
                       <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/[0.04] text-[#62666d]">
@@ -124,8 +133,8 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                 {fact.supersedes_fact_id && (
                   <div className="mt-2 p-2 bg-[#08090a] rounded border border-white/[0.04] text-[10px] font-mono space-y-0.5">
                     <div className="text-[#8a8f98] flex items-center gap-1.5">
-                      <History className="w-3 h-3 text-[#5e6ad2]" />
-                      <span>Superseded Prior Knowledge ID:</span>
+                      <GitForkIcon size={11} className="text-[#5e6ad2]" />
+                      <span>Superseded Prior Fact ID:</span>
                       <span className="text-[#f7f8f8]">{fact.supersedes_fact_id}</span>
                     </div>
                   </div>
@@ -198,9 +207,12 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                     <span className="font-mono text-[10px] text-[#8a8f98] bg-white/[0.04] px-1.5 py-0.5 rounded border border-white/[0.06]">
                       {ep.id}
                     </span>
-                    <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-[#5e6ad2]/10 text-[#8b95e8] border border-[#5e6ad2]/20">
-                      {ep.agent}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <LinearAgentAvatar name={ep.agent} size={15} />
+                      <span className="text-[11px] font-mono text-[#8b95e8]">
+                        {ep.agent}
+                      </span>
+                    </div>
                   </div>
                   <span className="text-[10px] font-mono text-[#62666d]">
                     {ep.timestamp ? ep.timestamp.slice(11, 19) : ''}

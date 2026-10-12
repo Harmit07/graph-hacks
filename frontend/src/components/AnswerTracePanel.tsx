@@ -1,15 +1,14 @@
 import React from 'react';
 import { 
-  ShieldCheck, 
-  CheckCircle, 
-  Cpu, 
-  Award, 
-  AlertTriangle, 
-  Activity, 
-  BookOpen, 
-  UserCheck, 
-  FileText 
-} from 'lucide-react';
+  ShieldIcon, 
+  StatusDoneIcon, 
+  PriorityUrgentIcon, 
+  LayersIcon, 
+  BookIcon, 
+  GitForkIcon,
+  DatabaseIcon,
+  LinearAgentAvatar
+} from './LinearIcons';
 import type { AgentStepEvent } from '../types';
 
 interface AnswerTracePanelProps {
@@ -62,10 +61,12 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
   if (!finalAnswerEvent) {
     return (
       <div className="flex flex-col h-full linear-surface rounded-xl p-8 items-center justify-center text-center text-[#8a8f98] text-xs">
-        <Cpu className="w-8 h-8 text-[#62666d] mb-2.5 opacity-60" />
-        <p className="font-medium text-[#d0d6e0]">Awaiting Agent Diagnosis</p>
+        <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-[#62666d] mb-2.5">
+          <ShieldIcon size={18} />
+        </div>
+        <p className="font-medium text-[#d0d6e0]">No active diagnosis report</p>
         <p className="text-[#8a8f98] mt-1 max-w-xs text-[11px] leading-relaxed">
-          Trigger Session 1 to watch Triage, Investigator, and Responder traverse the FalkorDB graph.
+          Simulate an outage above to observe Triage, Investigator, and Responder traverse the FalkorDB knowledge graph.
         </p>
       </div>
     );
@@ -78,15 +79,15 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
       {/* Linear Panel Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-[#101114] border-b border-white/[0.06]">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <ShieldIcon size={14} className="text-emerald-400" />
           <h3 className="text-xs font-semibold text-[#f7f8f8] tracking-tight">Diagnosis & Provenance</h3>
         </div>
         <button
           onClick={onResolveIncident}
           disabled={isResolving}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold linear-btn-primary disabled:opacity-50 cursor-pointer active:scale-[0.98]"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold linear-btn-primary disabled:opacity-50 cursor-pointer active:scale-[0.98]"
         >
-          <CheckCircle className="w-3.5 h-3.5" />
+          <StatusDoneIcon size={13} />
           <span>{isResolving ? 'Consolidating...' : 'Mark Resolved & Consolidate'}</span>
         </button>
       </div>
@@ -99,7 +100,7 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
             {parsed.rootCause && (
               <div className="p-3 bg-[#161314] border border-rose-500/20 rounded-lg space-y-1">
                 <div className="flex items-center gap-1.5 text-rose-400 font-medium text-xs">
-                  <AlertTriangle className="w-3 h-3" />
+                  <PriorityUrgentIcon size={12} />
                   <span>Root Cause Hypothesis</span>
                 </div>
                 <p className="text-[#f7f8f8] text-xs pl-4.5 font-normal leading-normal">
@@ -112,7 +113,7 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
             {parsed.blastRadius && (
               <div className="p-3 bg-[#121319] border border-[#5e6ad2]/20 rounded-lg space-y-1">
                 <div className="flex items-center gap-1.5 text-[#8b95e8] font-medium text-xs">
-                  <Activity className="w-3 h-3 text-[#5e6ad2]" />
+                  <LayersIcon size={12} className="text-[#5e6ad2]" />
                   <span>Blast Radius</span>
                 </div>
                 <p className="text-[#d0d6e0] text-xs pl-4.5 font-normal leading-normal">
@@ -125,7 +126,7 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
             <div className="p-3 bg-[#101413] border border-emerald-500/20 rounded-lg space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5 text-emerald-400 font-medium text-xs">
-                  <BookOpen className="w-3 h-3" />
+                  <BookIcon size={12} />
                   <span>Recommended Runbook</span>
                 </div>
                 {parsed.runbookHeader && (
@@ -152,22 +153,24 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
             {/* 4. SME and Provenance */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
               {parsed.expert && (
-                <div className="p-2.5 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1">
+                <div className="p-2.5 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[#8a8f98]">
-                    <UserCheck className="w-3 h-3 text-[#8b5cf6]" />
-                    <span className="font-medium text-[10px] uppercase tracking-wider">Assigned SME</span>
+                    <span className="text-[10px] uppercase font-mono tracking-wider">Assigned SME</span>
                   </div>
-                  <p className="text-[#f7f8f8] font-medium pl-4.5">{parsed.expert}</p>
+                  <div className="flex items-center gap-2">
+                    <LinearAgentAvatar name={parsed.expert} size={18} />
+                    <span className="text-[#f7f8f8] font-medium">{parsed.expert}</span>
+                  </div>
                 </div>
               )}
 
               {parsed.provenance && (
-                <div className="p-2.5 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1">
+                <div className="p-2.5 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[#8a8f98]">
-                    <FileText className="w-3 h-3 text-amber-400" />
-                    <span className="font-medium text-[10px] uppercase tracking-wider">Evidence Source</span>
+                    <DatabaseIcon size={11} className="text-amber-400" />
+                    <span className="text-[10px] uppercase font-mono tracking-wider">Evidence Source</span>
                   </div>
-                  <p className="text-[#f7f8f8] font-medium pl-4.5">{parsed.provenance}</p>
+                  <p className="text-[#d0d6e0] font-mono text-[10px]">{parsed.provenance}</p>
                 </div>
               )}
             </div>
@@ -181,7 +184,7 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
         {/* Explainability Callout */}
         <div className="p-3 bg-white/[0.02] border border-white/[0.06] rounded-lg space-y-1 mt-1">
           <div className="flex items-center gap-1.5 text-[#d0d6e0] font-medium text-[11px]">
-            <Award className="w-3.5 h-3.5 text-[#5e6ad2]" />
+            <GitForkIcon size={12} className="text-[#5e6ad2]" />
             <span>FalkorDB Provenance Guarantee</span>
           </div>
           <p className="text-[#8a8f98] text-[10px] leading-relaxed">
