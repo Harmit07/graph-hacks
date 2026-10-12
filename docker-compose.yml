@@ -32,7 +32,6 @@ services:
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
       - OPENROUTER_BASE_URL=${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
       - LLM_MODEL=${LLM_MODEL:-meta-llama/llama-3.3-70b-instruct:free}
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
       - USE_VECTOR_SEARCH=${USE_VECTOR_SEARCH:-true}
       - BACKEND_PORT=8000
       - CORS_ORIGINS=http://localhost:3000,http://localhost:5173

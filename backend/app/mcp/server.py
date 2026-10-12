@@ -18,7 +18,7 @@ except Exception as e:
     logger.info(f"MCP Server standalone protocol runner available via tool manifest: {e}")
 
 
-# Anthropic / Standard MCP Tool Schemas definition
+# Model Context Protocol (MCP) Tool Schemas definition
 MCP_TOOL_DEFINITIONS = [
     {
         "name": "find_similar_incidents",
