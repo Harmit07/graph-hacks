@@ -5,7 +5,6 @@ import {
   BookIcon, 
   RotateIcon, 
   GitForkIcon,
-  CheckIcon,
   LinearAgentAvatar 
 } from './LinearIcons';
 import type { MemoryData } from '../types';
@@ -54,7 +53,7 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                 : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
             }`}
           >
-            <BookIcon size={12} className="text-emerald-400" />
+            <BookIcon size={12} className="text-[#8b95e8]" />
             <span>Runbook Registry</span>
             <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-white/[0.06] text-[#d0d6e0]">
               {memoryData.procedural.count}
@@ -112,8 +111,8 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                       {fact.id}
                     </span>
                     {fact.is_active ? (
-                      <span className="flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                        <CheckIcon size={10} />
+                      <span className="flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-white/[0.05] text-[#f7f8f8] border border-white/[0.08]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#5e6ad2]" />
                         <span>Active Truth</span>
                       </span>
                     ) : (
@@ -164,15 +163,15 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                     <span className="font-medium text-[#f7f8f8]">{proc.name}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-white/[0.05] text-[#d0d6e0] border border-white/[0.08]">
                       {proc.success_rate} Win Rate
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4 text-[10px] font-mono text-[#8a8f98]">
-                  <span>Wins: <strong className="text-emerald-400">{proc.success_count}</strong></span>
-                  <span>Fails: <strong className="text-rose-400">{proc.failure_count}</strong></span>
+                  <span>Wins: <strong className="text-[#f7f8f8]">{proc.success_count}</strong></span>
+                  <span>Fails: <strong className="text-[#8a8f98]">{proc.failure_count}</strong></span>
                   <span>Domain: <strong className="text-[#d0d6e0]">{proc.incident_type}</strong></span>
                 </div>
 

@@ -79,8 +79,8 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
       {/* Linear Panel Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-[#101114] border-b border-white/[0.06]">
         <div className="flex items-center gap-2">
-          <ShieldIcon size={14} className="text-emerald-400" />
-          <h3 className="text-xs font-semibold text-[#f7f8f8] tracking-tight">Diagnosis & Provenance</h3>
+          <ShieldIcon size={14} className="text-[#8b95e8]" />
+          <h3 className="text-xs font-semibold text-[#f7f8f8] tracking-tight">Diagnosis & Remediation</h3>
         </div>
         <button
           onClick={onResolveIncident}
@@ -92,18 +92,23 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
         </button>
       </div>
 
-      {/* Answer Body */}
+      {/* Answer Body - Clean Unified Linear Surfaces (No AI colored boxes) */}
       <div className="flex-1 p-4 space-y-3 overflow-y-auto text-xs leading-relaxed">
         {parsed.isStructured ? (
           <div className="space-y-2.5">
             {/* 1. Root Cause Card */}
             {parsed.rootCause && (
-              <div className="p-3 bg-[#161314] border border-rose-500/20 rounded-lg space-y-1">
-                <div className="flex items-center gap-1.5 text-rose-400 font-medium text-xs">
-                  <PriorityUrgentIcon size={12} />
-                  <span>Root Cause Hypothesis</span>
+              <div className="p-3.5 bg-[#121316] border border-white/[0.08] hover:border-white/[0.12] rounded-lg space-y-1.5 transition-all">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs">
+                    <PriorityUrgentIcon size={13} />
+                    <span className="font-medium text-[#f7f8f8]">Root Cause Hypothesis</span>
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] text-[#8a8f98]">
+                    Severity P1
+                  </span>
                 </div>
-                <p className="text-[#f7f8f8] text-xs pl-4.5 font-normal leading-normal">
+                <p className="text-[#d0d6e0] text-xs pl-5 font-normal leading-normal">
                   {parsed.rootCause.replace(/`/g, '')}
                 </p>
               </div>
@@ -111,26 +116,26 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
 
             {/* 2. Blast Radius Card */}
             {parsed.blastRadius && (
-              <div className="p-3 bg-[#121319] border border-[#5e6ad2]/20 rounded-lg space-y-1">
-                <div className="flex items-center gap-1.5 text-[#8b95e8] font-medium text-xs">
-                  <LayersIcon size={12} className="text-[#5e6ad2]" />
-                  <span>Blast Radius</span>
+              <div className="p-3.5 bg-[#121316] border border-white/[0.08] hover:border-white/[0.12] rounded-lg space-y-1.5 transition-all">
+                <div className="flex items-center gap-2 text-xs">
+                  <LayersIcon size={13} className="text-[#8a8f98]" />
+                  <span className="font-medium text-[#f7f8f8]">Impacted Blast Radius</span>
                 </div>
-                <p className="text-[#d0d6e0] text-xs pl-4.5 font-normal leading-normal">
+                <p className="text-[#d0d6e0] text-xs pl-5 font-normal leading-normal">
                   {parsed.blastRadius}
                 </p>
               </div>
             )}
 
             {/* 3. Recommended Runbook Card */}
-            <div className="p-3 bg-[#101413] border border-emerald-500/20 rounded-lg space-y-2">
+            <div className="p-3.5 bg-[#121316] border border-white/[0.08] hover:border-white/[0.12] rounded-lg space-y-2.5 transition-all">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-emerald-400 font-medium text-xs">
-                  <BookIcon size={12} />
-                  <span>Recommended Runbook</span>
+                <div className="flex items-center gap-2 text-xs">
+                  <BookIcon size={13} className="text-[#8a8f98]" />
+                  <span className="font-medium text-[#f7f8f8]">Recommended Procedure</span>
                 </div>
                 {parsed.runbookHeader && (
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-white/[0.06] text-[#f7f8f8] border border-white/[0.08]">
                     {parsed.runbookHeader}
                   </span>
                 )}
@@ -139,8 +144,8 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
               {parsed.steps.length > 0 && (
                 <div className="space-y-1.5 pt-0.5">
                   {parsed.steps.map((step, idx) => (
-                    <div key={idx} className="flex items-start gap-2 bg-[#08090a] p-2 rounded border border-white/[0.04] text-[11px]">
-                      <span className="w-4 h-4 rounded bg-white/[0.05] text-[#8a8f98] font-mono text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                    <div key={idx} className="flex items-start gap-2.5 bg-[#08090a] p-2.5 rounded-md border border-white/[0.05] text-[11px]">
+                      <span className="w-4 h-4 rounded bg-white/[0.06] text-[#8a8f98] font-mono text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
                       <span className="text-[#d0d6e0] font-mono leading-tight">{step}</span>
@@ -153,7 +158,7 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
             {/* 4. SME and Provenance */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
               {parsed.expert && (
-                <div className="p-2.5 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1.5">
+                <div className="p-3 bg-[#121316] border border-white/[0.07] rounded-lg space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[#8a8f98]">
                     <span className="text-[10px] uppercase font-mono tracking-wider">Assigned SME</span>
                   </div>
@@ -165,9 +170,9 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
               )}
 
               {parsed.provenance && (
-                <div className="p-2.5 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1.5">
+                <div className="p-3 bg-[#121316] border border-white/[0.07] rounded-lg space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[#8a8f98]">
-                    <DatabaseIcon size={11} className="text-amber-400" />
+                    <DatabaseIcon size={11} className="text-[#8a8f98]" />
                     <span className="text-[10px] uppercase font-mono tracking-wider">Evidence Source</span>
                   </div>
                   <p className="text-[#d0d6e0] font-mono text-[10px]">{parsed.provenance}</p>
@@ -176,13 +181,13 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
             </div>
           </div>
         ) : (
-          <div className="bg-[#08090a] border border-white/[0.06] rounded-lg p-3.5 text-[#d0d6e0] whitespace-pre-wrap font-sans text-xs">
+          <div className="bg-[#121316] border border-white/[0.08] rounded-lg p-3.5 text-[#d0d6e0] whitespace-pre-wrap font-sans text-xs">
             {finalAnswerEvent.message}
           </div>
         )}
 
         {/* Explainability Callout */}
-        <div className="p-3 bg-white/[0.02] border border-white/[0.06] rounded-lg space-y-1 mt-1">
+        <div className="p-3 bg-[#101114] border border-white/[0.06] rounded-lg space-y-1 mt-1">
           <div className="flex items-center gap-1.5 text-[#d0d6e0] font-medium text-[11px]">
             <GitForkIcon size={12} className="text-[#5e6ad2]" />
             <span>FalkorDB Provenance Guarantee</span>

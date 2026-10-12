@@ -112,13 +112,13 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
                 </div>
                 <div className="p-3 bg-[#08090a] border border-white/[0.06] rounded-lg">
                   <div className="text-[10px] text-[#8a8f98] font-mono uppercase tracking-wider">Median (p50)</div>
-                  <div className="text-base font-semibold text-emerald-400 font-mono mt-0.5">
+                  <div className="text-base font-semibold text-[#f7f8f8] font-mono mt-0.5">
                     {result.latency_ms.p50} <span className="text-[10px] text-[#8a8f98] font-normal">ms</span>
                   </div>
                 </div>
                 <div className="p-3 bg-[#08090a] border border-white/[0.06] rounded-lg">
                   <div className="text-[10px] text-[#8a8f98] font-mono uppercase tracking-wider">Tail (p95)</div>
-                  <div className="text-base font-semibold text-amber-400 font-mono mt-0.5">
+                  <div className="text-base font-semibold text-[#d0d6e0] font-mono mt-0.5">
                     {result.latency_ms.p95} <span className="text-[10px] text-[#8a8f98] font-normal">ms</span>
                   </div>
                 </div>

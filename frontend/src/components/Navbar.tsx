@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Workspace Context Tag */}
         <div className="hidden lg:flex items-center gap-1.5 ml-2 border-l border-white/[0.08] pl-3 text-[11px] font-mono text-[#8a8f98]">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#5e6ad2]" />
           <span>FalkorDB Graph Engine</span>
         </div>
       </div>
@@ -107,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Status Indicator */}
         <div className="flex items-center gap-1.5 pl-2 border-l border-white/[0.08]">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.5)]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#5e6ad2] shadow-[0_0_8px_rgba(94,106,210,0.6)]" />
           <span className="text-[11px] font-mono text-[#8a8f98] hidden xl:inline">
             Connected
           </span>

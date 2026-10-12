@@ -482,7 +482,7 @@ interface AgentAvatarProps {
 const AGENT_AVATAR_CONFIG: Record<string, { initials: string; ringColor: string; bg: string }> = {
   TriageAgent: { initials: 'TL', ringColor: 'ring-sky-500/40 text-sky-300', bg: 'bg-sky-950/60' },
   InvestigatorAgent: { initials: 'GI', ringColor: 'ring-[#5e6ad2]/50 text-[#8b95e8]', bg: 'bg-[#1b1d30]' },
-  ResponderAgent: { initials: 'RR', ringColor: 'ring-emerald-500/40 text-emerald-300', bg: 'bg-emerald-950/60' },
+  ResponderAgent: { initials: 'RR', ringColor: 'ring-teal-500/30 text-teal-200', bg: 'bg-[#12181a]' },
   HistorianAgent: { initials: 'HM', ringColor: 'ring-amber-500/40 text-amber-300', bg: 'bg-amber-950/60' },
 };
 

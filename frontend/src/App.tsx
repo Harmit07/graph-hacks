@@ -279,9 +279,9 @@ export function App() {
                     : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
                 }`}
               >
-                <ShieldIcon size={12} className={rightPanelTab === 'answer' ? 'text-emerald-400' : 'text-[#8a8f98]'} />
+                <ShieldIcon size={12} className={rightPanelTab === 'answer' ? 'text-[#8b95e8]' : 'text-[#8a8f98]'} />
                 <span>Diagnosis & Remediation</span>
-                {finalAnswerEvent && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
+                {finalAnswerEvent && <span className="w-1.5 h-1.5 rounded-full bg-[#5e6ad2]" />}
               </button>
             </div>
 

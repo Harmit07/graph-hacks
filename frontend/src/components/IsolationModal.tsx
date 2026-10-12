@@ -64,13 +64,13 @@ export const IsolationModal: React.FC<IsolationModalProps> = ({ isOpen, onClose 
           ) : report ? (
             <>
               {/* Verdict Banner */}
-              <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-lg flex items-center gap-3">
-                <div className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+              <div className="p-3.5 bg-[#121316] border border-white/[0.08] rounded-xl flex items-center gap-3 shadow-inner">
+                <div className="w-6 h-6 rounded-lg bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-[#f7f8f8] shrink-0">
                   <CheckIcon size={12} />
                 </div>
                 <div>
-                  <div className="font-semibold text-emerald-300">100% Strict Boundary Isolation Verified</div>
-                  <p className="text-[#d0d6e0] text-[11px] mt-0.5">{report.verdict}</p>
+                  <div className="font-semibold text-[#f7f8f8] text-xs">Strict Keyspace Boundary Verified</div>
+                  <p className="text-[#8a8f98] text-[11px] mt-0.5">{report.verdict}</p>
                 </div>
               </div>
 
@@ -93,7 +93,7 @@ export const IsolationModal: React.FC<IsolationModalProps> = ({ isOpen, onClose 
                       <div className="font-medium text-[#f7f8f8] text-xs">{p.test}</div>
                       <div className="text-[11px] font-mono text-[#8a8f98] mt-0.5">{p.result}</div>
                     </div>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-white/[0.06] text-[#f7f8f8] border border-white/[0.08] shrink-0">
                       PASSED
                     </span>
                   </div>
