@@ -220,8 +220,8 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
-      {/* Top Bar */}
+    <div className="min-h-screen bg-[#08090a] text-[#f7f8f8] flex flex-col font-sans selection:bg-[#5e6ad2]/30 selection:text-white">
+      {/* Linear Top Bar */}
       <Navbar
         currentTenant={currentTenant}
         onSelectTenant={handleSelectTenant}
@@ -252,30 +252,30 @@ export function App() {
             />
           </div>
 
-          {/* Right Panel: Agent Timeline & Answer */}
-          <div className="lg:col-span-5 h-full flex flex-col bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
-            {/* Tab Header */}
-            <div className="flex border-b border-slate-800 bg-slate-900/90 px-3 pt-2 gap-2">
+          {/* Right Panel: Agent Activity Feed & Diagnosis */}
+          <div className="lg:col-span-5 h-full flex flex-col linear-surface rounded-xl overflow-hidden">
+            {/* Linear Segmented Tab Header */}
+            <div className="flex border-b border-white/[0.06] bg-[#101114] px-3 py-2 gap-1.5">
               <button
                 onClick={() => setRightPanelTab('timeline')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-t-lg transition border-t border-x ${
+                className={`px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer ${
                   rightPanelTab === 'timeline'
-                    ? 'bg-slate-950 text-cyan-400 border-slate-800'
-                    : 'text-slate-400 hover:text-slate-200 border-transparent'
+                    ? 'bg-white/[0.08] text-white font-semibold'
+                    : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
                 }`}
               >
-                Agent Stream ({steps.length})
+                Activity Feed ({steps.length})
               </button>
               <button
                 onClick={() => setRightPanelTab('answer')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-t-lg transition border-t border-x flex items-center gap-1.5 ${
+                className={`px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
                   rightPanelTab === 'answer'
-                    ? 'bg-slate-950 text-emerald-400 border-slate-800'
-                    : 'text-slate-400 hover:text-slate-200 border-transparent'
+                    ? 'bg-white/[0.08] text-white font-semibold'
+                    : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
                 }`}
               >
                 <span>Diagnosis & Provenance</span>
-                {finalAnswerEvent && <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />}
+                {finalAnswerEvent && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
               </button>
             </div>
 

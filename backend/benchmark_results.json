@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-10-12T07:21:07Z",
-  "total_requests": 20,
-  "concurrency": 8,
-  "total_time_seconds": 1.963,
-  "throughput_req_per_sec": 10.19,
+  "timestamp": "2026-10-12T08:31:10Z",
+  "total_requests": 30,
+  "concurrency": 10,
+  "total_time_seconds": 0.182,
+  "throughput_req_per_sec": 165.15,
   "latency_ms": {
-    "p50": 60.07,
-    "p90": 1956.18,
-    "p95": 1958.33,
-    "p99": 1958.58,
-    "min": 0.51,
-    "max": 1958.65,
-    "avg": 689.43
+    "p50": 17.67,
+    "p90": 153.85,
+    "p95": 164.64,
+    "p99": 174.46,
+    "min": 0.64,
+    "max": 176.87,
+    "avg": 53.85
   },
   "tenants_tested": [
     "tenant_acme",

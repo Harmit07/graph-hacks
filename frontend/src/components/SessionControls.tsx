@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Play, Plus, History } from 'lucide-react';
+import { Send, Play, Plus, History, Terminal } from 'lucide-react';
 
 interface SessionControlsProps {
   onTriggerAlert: (alertText: string, isSession2?: boolean) => void;
@@ -32,71 +32,75 @@ export const SessionControls: React.FC<SessionControlsProps> = ({
   };
 
   return (
-    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3.5 backdrop-blur-sm">
+    <div className="linear-surface rounded-xl p-3.5 space-y-3">
       {/* Top Demo Scenarios Bar */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Scenario 1 & 2 Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Step 1 Button */}
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Step 1 Button (Linear Primary Accent) */}
           <button
             onClick={handleSession1Demo}
             disabled={isStreaming}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 transition shadow-lg shadow-cyan-500/20 disabled:opacity-50 cursor-pointer active:scale-95"
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold linear-btn-primary disabled:opacity-50 cursor-pointer active:scale-[0.98]"
           >
-            <Play className="w-3.5 h-3.5 fill-slate-950 shrink-0" />
+            <Play className="w-3 h-3 fill-white shrink-0" />
             <span>1. Trigger Outage (Session 1)</span>
           </button>
 
-          {/* Step 2 Button */}
+          {/* Step 2 Button (Linear Secondary Action) */}
           <button
             onClick={handleSession2Demo}
             disabled={isStreaming}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500 text-white transition shadow-lg shadow-purple-500/20 disabled:opacity-50 cursor-pointer active:scale-95"
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium linear-btn-secondary hover:text-white disabled:opacity-50 cursor-pointer active:scale-[0.98]"
           >
-            <History className="w-3.5 h-3.5 shrink-0" />
-            <span>2. Pure Graph Recall (Session 2)</span>
+            <History className="w-3 h-3 text-[#8b95e8] shrink-0" />
+            <span>2. Cross-Session Recall (Session 2)</span>
           </button>
         </div>
 
         {/* Active Session & New Session */}
-        <div className="flex items-center justify-end gap-2.5">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] font-mono">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="text-slate-400">Active Session:</span>
-            <span className="text-cyan-300 font-bold">{sessionId}</span>
+        <div className="flex items-center justify-end gap-2">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#08090a] border border-white/[0.06] text-[11px] font-mono">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#5e6ad2]" />
+            <span className="text-[#8a8f98]">Session:</span>
+            <span className="text-[#d0d6e0] font-medium">{sessionId}</span>
           </div>
 
           <button
             onClick={onNewSession}
             disabled={isStreaming}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
-            title="Start a new session without chat history to test cross-session graph memory"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium linear-btn-secondary cursor-pointer"
+            title="Start new session with no chat history to test pure graph memory"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-3 h-3" />
             <span>New Session</span>
           </button>
         </div>
       </div>
 
-      {/* Custom Alert Input */}
-      <form onSubmit={handleCustomSubmit} className="flex gap-2 pt-1 border-t border-slate-800/80">
-        <div className="relative flex-1">
+      {/* Linear Style Command Input Bar */}
+      <form onSubmit={handleCustomSubmit} className="flex gap-2 pt-1 border-t border-white/[0.06]">
+        <div className="relative flex-1 flex items-center">
+          <Terminal className="w-3.5 h-3.5 text-[#62666d] absolute left-3 pointer-events-none" />
           <input
             type="text"
-            placeholder="Or type a custom incident (e.g. 'stripe webhook retries saturating payment router', 'redis cache eviction spike')..."
+            placeholder="Type incident alert to dispatch agent swarm (e.g. 'stripe webhook retries saturating payment router')..."
             value={customAlert}
             onChange={(e) => setCustomAlert(e.target.value)}
             disabled={isStreaming}
-            className="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 transition"
+            className="w-full bg-[#08090a] border border-white/[0.08] hover:border-white/[0.12] rounded-lg pl-8.5 pr-14 py-1.5 text-xs text-[#f7f8f8] placeholder-[#62666d] focus:outline-none focus:border-[#5e6ad2] focus:ring-1 focus:ring-[#5e6ad2]/40 transition"
           />
+          <kbd className="absolute right-2.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.05] border border-white/[0.08] text-[#8a8f98] pointer-events-none">
+            ⏎ Enter
+          </kbd>
         </div>
         <button
           type="submit"
           disabled={!customAlert.trim() || isStreaming}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 hover:text-cyan-300 text-slate-300 border border-slate-700 transition disabled:opacity-40 cursor-pointer shrink-0"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium linear-btn-secondary disabled:opacity-30 cursor-pointer shrink-0"
         >
-          <Send className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Dispatch Swarm</span>
+          <Send className="w-3 h-3 text-[#8a8f98]" />
+          <span className="hidden sm:inline">Dispatch</span>
         </button>
       </form>
     </div>

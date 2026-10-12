@@ -33,51 +33,51 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 animate-fade-in">
-      <div className="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4 animate-in fade-in duration-150">
+      <div className="linear-surface-elevated rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col border border-white/10">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 bg-slate-950/80 border-b border-slate-800">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-[#101114] border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 bg-amber-500/10 rounded-lg border border-amber-500/20 text-amber-400">
-              <Zap className="w-5 h-5" />
+            <div className="p-1.5 bg-amber-500/10 rounded-lg border border-amber-500/20 text-amber-400">
+              <Zap className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-100">Multi-Agent Concurrency Benchmark</h3>
-              <p className="text-[11px] text-slate-400">Measured p50/p95 latency across parallel tenant graphs</p>
+              <h3 className="text-xs font-semibold text-[#f7f8f8]">Concurrency Benchmark</h3>
+              <p className="text-[11px] text-[#8a8f98]">Measured latency across parallel tenant graphs</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-100 rounded-lg hover:bg-slate-800 transition"
+            className="p-1 text-[#8a8f98] hover:text-[#f7f8f8] rounded-md hover:bg-white/[0.05] transition cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-5 space-y-4 text-xs overflow-y-auto max-h-[75vh]">
+        <div className="p-5 space-y-3.5 text-xs overflow-y-auto max-h-[75vh]">
           {/* Controls */}
-          <div className="grid grid-cols-2 gap-3 p-3 bg-slate-950/70 border border-slate-800 rounded-xl">
+          <div className="grid grid-cols-2 gap-3 p-3 bg-[#08090a] border border-white/[0.06] rounded-lg">
             <div>
-              <label className="text-[11px] text-slate-400 font-medium block mb-1">Concurrent Agents (N):</label>
+              <label className="text-[11px] text-[#8a8f98] font-medium block mb-1">Parallel Agents (N):</label>
               <input
                 type="number"
                 min={2}
                 max={30}
                 value={concurrency}
                 onChange={(e) => setConcurrency(Number(e.target.value))}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono text-xs focus:outline-cyan-500"
+                className="w-full bg-[#101114] border border-white/[0.08] rounded-md px-2.5 py-1.5 text-[#f7f8f8] font-mono text-xs focus:outline-none focus:border-[#5e6ad2]"
               />
             </div>
             <div>
-              <label className="text-[11px] text-slate-400 font-medium block mb-1">Total Tool Queries:</label>
+              <label className="text-[11px] text-[#8a8f98] font-medium block mb-1">Total Graph Queries:</label>
               <input
                 type="number"
                 min={10}
                 max={100}
                 value={totalRequests}
                 onChange={(e) => setTotalRequests(Number(e.target.value))}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono text-xs focus:outline-cyan-500"
+                className="w-full bg-[#101114] border border-white/[0.08] rounded-md px-2.5 py-1.5 text-[#f7f8f8] font-mono text-xs focus:outline-none focus:border-[#5e6ad2]"
               />
             </div>
           </div>
@@ -85,66 +85,66 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
           <button
             onClick={runBenchmark}
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition disabled:opacity-50 shadow-lg shadow-amber-500/10 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg text-xs font-semibold linear-btn-primary disabled:opacity-50 cursor-pointer active:scale-[0.98]"
           >
             {loading ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin" />
-                <span>Running Parallel Graph Queries in FalkorDB...</span>
+                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                <span>Benchmarking FalkorDB Multi-Tenant Graphs...</span>
               </>
             ) : (
               <>
-                <Play className="w-4 h-4 fill-slate-950" />
-                <span>Execute Concurrency Benchmark</span>
+                <Play className="w-3.5 h-3.5 fill-white" />
+                <span>Run Concurrency Benchmark</span>
               </>
             )}
           </button>
 
           {/* Results Display */}
           {result && (
-            <div className="space-y-3 pt-2">
+            <div className="space-y-3 pt-1">
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="p-3 bg-slate-950/90 border border-slate-800 rounded-xl">
-                  <div className="text-[10px] text-slate-500 font-mono">Throughput</div>
-                  <div className="text-lg font-bold text-cyan-400 font-mono mt-0.5">
-                    {result.throughput_req_per_sec} <span className="text-[10px] text-slate-400 font-normal">req/s</span>
+                <div className="p-3 bg-[#08090a] border border-white/[0.06] rounded-lg">
+                  <div className="text-[10px] text-[#8a8f98] font-mono uppercase tracking-wider">Throughput</div>
+                  <div className="text-base font-semibold text-[#f7f8f8] font-mono mt-0.5">
+                    {result.throughput_req_per_sec} <span className="text-[10px] text-[#8a8f98] font-normal">req/s</span>
                   </div>
                 </div>
-                <div className="p-3 bg-slate-950/90 border border-slate-800 rounded-xl">
-                  <div className="text-[10px] text-slate-500 font-mono">Median (p50)</div>
-                  <div className="text-lg font-bold text-emerald-400 font-mono mt-0.5">
-                    {result.latency_ms.p50} <span className="text-[10px] text-slate-400 font-normal">ms</span>
+                <div className="p-3 bg-[#08090a] border border-white/[0.06] rounded-lg">
+                  <div className="text-[10px] text-[#8a8f98] font-mono uppercase tracking-wider">Median (p50)</div>
+                  <div className="text-base font-semibold text-emerald-400 font-mono mt-0.5">
+                    {result.latency_ms.p50} <span className="text-[10px] text-[#8a8f98] font-normal">ms</span>
                   </div>
                 </div>
-                <div className="p-3 bg-slate-950/90 border border-slate-800 rounded-xl">
-                  <div className="text-[10px] text-slate-500 font-mono">Tail Latency (p95)</div>
-                  <div className="text-lg font-bold text-amber-400 font-mono mt-0.5">
-                    {result.latency_ms.p95} <span className="text-[10px] text-slate-400 font-normal">ms</span>
+                <div className="p-3 bg-[#08090a] border border-white/[0.06] rounded-lg">
+                  <div className="text-[10px] text-[#8a8f98] font-mono uppercase tracking-wider">Tail (p95)</div>
+                  <div className="text-base font-semibold text-amber-400 font-mono mt-0.5">
+                    {result.latency_ms.p95} <span className="text-[10px] text-[#8a8f98] font-normal">ms</span>
                   </div>
                 </div>
               </div>
 
               {/* Detailed Breakdown */}
-              <div className="p-3.5 bg-slate-950/80 border border-slate-800 rounded-xl space-y-1.5 font-mono text-[11px]">
-                <div className="flex justify-between text-slate-400">
+              <div className="p-3 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1 font-mono text-[11px]">
+                <div className="flex justify-between text-[#8a8f98]">
                   <span>Fastest Query (min):</span>
-                  <span className="text-slate-200">{result.latency_ms.min} ms</span>
+                  <span className="text-[#f7f8f8]">{result.latency_ms.min} ms</span>
                 </div>
-                <div className="flex justify-between text-slate-400">
+                <div className="flex justify-between text-[#8a8f98]">
                   <span>Average Latency:</span>
-                  <span className="text-slate-200">{result.latency_ms.avg} ms</span>
+                  <span className="text-[#f7f8f8]">{result.latency_ms.avg} ms</span>
                 </div>
-                <div className="flex justify-between text-slate-400">
+                <div className="flex justify-between text-[#8a8f98]">
                   <span>99th Percentile (p99):</span>
-                  <span className="text-slate-200">{result.latency_ms.p99} ms</span>
+                  <span className="text-[#f7f8f8]">{result.latency_ms.p99} ms</span>
                 </div>
-                <div className="flex justify-between text-slate-400">
-                  <span>Total Wall Time:</span>
-                  <span className="text-slate-200">{result.total_time_seconds} s</span>
+                <div className="flex justify-between text-[#8a8f98]">
+                  <span>Total Time:</span>
+                  <span className="text-[#f7f8f8]">{result.total_time_seconds} s</span>
                 </div>
-                <div className="flex justify-between text-slate-400 pt-1 border-t border-slate-800 text-[10px]">
+                <div className="flex justify-between text-[#8a8f98] pt-1 border-t border-white/[0.04] text-[10px]">
                   <span>Artifact Saved:</span>
-                  <span className="text-cyan-400">benchmark_results.json</span>
+                  <span className="text-[#8b95e8]">benchmark_results.json</span>
                 </div>
               </div>
             </div>
@@ -152,10 +152,10 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3.5 bg-slate-950/90 border-t border-slate-800 flex justify-end">
+        <div className="px-5 py-3 bg-[#101114] border-t border-white/[0.06] flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+            className="px-4 py-1.5 rounded-lg text-xs font-semibold linear-btn-secondary cursor-pointer"
           >
             Close
           </button>

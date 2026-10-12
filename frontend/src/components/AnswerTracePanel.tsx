@@ -61,11 +61,11 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
 }) => {
   if (!finalAnswerEvent) {
     return (
-      <div className="flex flex-col h-full bg-slate-950/80 border border-slate-800 rounded-xl p-6 items-center justify-center text-center text-slate-500 text-xs">
-        <Cpu className="w-8 h-8 text-slate-600 mb-2" />
-        <p className="font-medium text-slate-400">Awaiting Agent Diagnosis</p>
-        <p className="text-slate-600 mt-1 max-w-xs">
-          Trigger Session 1 or Session 2 to watch agents traverse the graph and synthesize the verified remediation plan.
+      <div className="flex flex-col h-full linear-surface rounded-xl p-8 items-center justify-center text-center text-[#8a8f98] text-xs">
+        <Cpu className="w-8 h-8 text-[#62666d] mb-2.5 opacity-60" />
+        <p className="font-medium text-[#d0d6e0]">Awaiting Agent Diagnosis</p>
+        <p className="text-[#8a8f98] mt-1 max-w-xs text-[11px] leading-relaxed">
+          Trigger Session 1 to watch Triage, Investigator, and Responder traverse the FalkorDB graph.
         </p>
       </div>
     );
@@ -74,35 +74,35 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
   const parsed = parseDiagnosis(finalAnswerEvent.message);
 
   return (
-    <div className="flex flex-col h-full bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden">
-      {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-slate-800">
+    <div className="flex flex-col h-full linear-surface rounded-xl overflow-hidden">
+      {/* Linear Panel Header */}
+      <div className="flex items-center justify-between px-4 py-3 bg-[#101114] border-b border-white/[0.06]">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
-          <h3 className="text-sm font-semibold text-slate-200">Incident Diagnosis & Provenance</h3>
+          <h3 className="text-xs font-semibold text-[#f7f8f8] tracking-tight">Diagnosis & Provenance</h3>
         </div>
         <button
           onClick={onResolveIncident}
           disabled={isResolving}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition disabled:opacity-50 shadow-md shadow-emerald-500/10 cursor-pointer"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold linear-btn-primary disabled:opacity-50 cursor-pointer active:scale-[0.98]"
         >
           <CheckCircle className="w-3.5 h-3.5" />
-          <span>{isResolving ? 'Historian Consolidating...' : 'Mark Resolved & Consolidate'}</span>
+          <span>{isResolving ? 'Consolidating...' : 'Mark Resolved & Consolidate'}</span>
         </button>
       </div>
 
       {/* Answer Body */}
-      <div className="flex-1 p-4 space-y-3.5 overflow-y-auto text-xs leading-relaxed">
+      <div className="flex-1 p-4 space-y-3 overflow-y-auto text-xs leading-relaxed">
         {parsed.isStructured ? (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {/* 1. Root Cause Card */}
             {parsed.rootCause && (
-              <div className="p-3 bg-rose-950/20 border border-rose-800/40 rounded-xl space-y-1.5">
-                <div className="flex items-center gap-1.5 text-rose-400 font-semibold text-xs">
-                  <AlertTriangle className="w-3.5 h-3.5" />
+              <div className="p-3 bg-[#161314] border border-rose-500/20 rounded-lg space-y-1">
+                <div className="flex items-center gap-1.5 text-rose-400 font-medium text-xs">
+                  <AlertTriangle className="w-3 h-3" />
                   <span>Root Cause Hypothesis</span>
                 </div>
-                <p className="text-slate-200 text-xs pl-5 leading-normal">
+                <p className="text-[#f7f8f8] text-xs pl-4.5 font-normal leading-normal">
                   {parsed.rootCause.replace(/`/g, '')}
                 </p>
               </div>
@@ -110,39 +110,39 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
 
             {/* 2. Blast Radius Card */}
             {parsed.blastRadius && (
-              <div className="p-3 bg-indigo-950/20 border border-indigo-800/40 rounded-xl space-y-1.5">
-                <div className="flex items-center gap-1.5 text-cyan-300 font-semibold text-xs">
-                  <Activity className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="p-3 bg-[#121319] border border-[#5e6ad2]/20 rounded-lg space-y-1">
+                <div className="flex items-center gap-1.5 text-[#8b95e8] font-medium text-xs">
+                  <Activity className="w-3 h-3 text-[#5e6ad2]" />
                   <span>Blast Radius</span>
                 </div>
-                <p className="text-slate-300 text-xs pl-5 leading-normal">
+                <p className="text-[#d0d6e0] text-xs pl-4.5 font-normal leading-normal">
                   {parsed.blastRadius}
                 </p>
               </div>
             )}
 
             {/* 3. Recommended Runbook Card */}
-            <div className="p-3 bg-emerald-950/20 border border-emerald-800/40 rounded-xl space-y-2">
+            <div className="p-3 bg-[#101413] border border-emerald-500/20 rounded-lg space-y-2">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-emerald-300 font-semibold text-xs">
-                  <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
+                <div className="flex items-center gap-1.5 text-emerald-400 font-medium text-xs">
+                  <BookOpen className="w-3 h-3" />
                   <span>Recommended Runbook</span>
                 </div>
                 {parsed.runbookHeader && (
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
                     {parsed.runbookHeader}
                   </span>
                 )}
               </div>
 
               {parsed.steps.length > 0 && (
-                <div className="space-y-1.5 pt-1 pl-1">
+                <div className="space-y-1.5 pt-0.5">
                   {parsed.steps.map((step, idx) => (
-                    <div key={idx} className="flex items-start gap-2 bg-slate-900/80 p-2 rounded-lg border border-slate-800 text-[11px]">
-                      <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                    <div key={idx} className="flex items-start gap-2 bg-[#08090a] p-2 rounded border border-white/[0.04] text-[11px]">
+                      <span className="w-4 h-4 rounded bg-white/[0.05] text-[#8a8f98] font-mono text-[10px] flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
-                      <span className="text-slate-200 font-mono leading-tight">{step}</span>
+                      <span className="text-[#d0d6e0] font-mono leading-tight">{step}</span>
                     </div>
                   ))}
                 </div>
@@ -152,40 +152,40 @@ export const AnswerTracePanel: React.FC<AnswerTracePanelProps> = ({
             {/* 4. SME and Provenance */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
               {parsed.expert && (
-                <div className="p-2.5 bg-slate-900/90 border border-slate-800 rounded-xl space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-400">
-                    <UserCheck className="w-3.5 h-3.5 text-purple-400" />
-                    <span className="font-medium">Assigned SME</span>
+                <div className="p-2.5 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1">
+                  <div className="flex items-center gap-1.5 text-[#8a8f98]">
+                    <UserCheck className="w-3 h-3 text-[#8b5cf6]" />
+                    <span className="font-medium text-[10px] uppercase tracking-wider">Assigned SME</span>
                   </div>
-                  <p className="text-slate-200 font-medium pl-5">{parsed.expert}</p>
+                  <p className="text-[#f7f8f8] font-medium pl-4.5">{parsed.expert}</p>
                 </div>
               )}
 
               {parsed.provenance && (
-                <div className="p-2.5 bg-slate-900/90 border border-slate-800 rounded-xl space-y-1">
-                  <div className="flex items-center gap-1.5 text-slate-400">
-                    <FileText className="w-3.5 h-3.5 text-amber-400" />
-                    <span className="font-medium">Evidence Provenance</span>
+                <div className="p-2.5 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1">
+                  <div className="flex items-center gap-1.5 text-[#8a8f98]">
+                    <FileText className="w-3 h-3 text-amber-400" />
+                    <span className="font-medium text-[10px] uppercase tracking-wider">Evidence Source</span>
                   </div>
-                  <p className="text-slate-200 font-medium pl-5">{parsed.provenance}</p>
+                  <p className="text-[#f7f8f8] font-medium pl-4.5">{parsed.provenance}</p>
                 </div>
               )}
             </div>
           </div>
         ) : (
-          <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 text-slate-200 whitespace-pre-wrap font-sans text-xs">
+          <div className="bg-[#08090a] border border-white/[0.06] rounded-lg p-3.5 text-[#d0d6e0] whitespace-pre-wrap font-sans text-xs">
             {finalAnswerEvent.message}
           </div>
         )}
 
-        {/* Explainability Callout for Judges */}
-        <div className="p-3 bg-cyan-950/30 border border-cyan-800/40 rounded-xl space-y-1.5 mt-2">
-          <div className="flex items-center gap-1.5 text-cyan-300 font-semibold text-[11px]">
-            <Award className="w-3.5 h-3.5 text-cyan-400" />
+        {/* Explainability Callout */}
+        <div className="p-3 bg-white/[0.02] border border-white/[0.06] rounded-lg space-y-1 mt-1">
+          <div className="flex items-center gap-1.5 text-[#d0d6e0] font-medium text-[11px]">
+            <Award className="w-3.5 h-3.5 text-[#5e6ad2]" />
             <span>FalkorDB Provenance Guarantee</span>
           </div>
-          <p className="text-slate-400 text-[10px] leading-relaxed">
-            Every step was determined by FalkorDB graph state: traversed via <code className="text-cyan-300 font-mono">[:DEPENDS_ON]</code>, scored through <code className="text-cyan-300 font-mono">[:RESOLVED_BY]</code>, and grounded in decisions derived from <code className="text-cyan-300 font-mono">[:DERIVED_FROM]</code>.
+          <p className="text-[#8a8f98] text-[10px] leading-relaxed">
+            Every decision walks verified graph edges: traversed via <code className="text-[#d0d6e0] font-mono">[:DEPENDS_ON]</code>, scored via <code className="text-[#d0d6e0] font-mono">[:RESOLVED_BY]</code>, and audited to <code className="text-[#d0d6e0] font-mono">[:DERIVED_FROM]</code> source runbooks.
           </p>
         </div>
       </div>

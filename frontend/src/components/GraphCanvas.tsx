@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import cytoscape from 'cytoscape';
-import { ZoomIn, ZoomOut, Maximize2, RefreshCw, Layers } from 'lucide-react';
+import { ZoomIn, ZoomOut, Maximize2, RefreshCw } from 'lucide-react';
 import type { GraphData } from '../types';
 
 interface GraphCanvasProps {
@@ -10,19 +10,20 @@ interface GraphCanvasProps {
   onNodeSelect?: (nodeData: any) => void;
 }
 
+// Linear.app color palette
 const LABEL_COLORS: Record<string, string> = {
-  Service: '#06b6d4',      // Cyan
-  Person: '#a855f7',       // Purple
-  Team: '#6366f1',         // Indigo
-  Incident: '#f43f5e',     // Rose / Red
-  Procedure: '#10b981',    // Emerald
+  Service: '#5e6ad2',      // Linear Indigo
+  Person: '#8b5cf6',       // Linear Violet
+  Team: '#4ea8de',         // Linear Sky
+  Incident: '#f43f5e',     // Linear Rose (Urgent Outage)
+  Procedure: '#10b981',    // Linear Emerald (Resolved)
   Step: '#14b8a6',         // Teal
-  Fact: '#eab308',         // Amber / Gold
+  Fact: '#eab308',         // Amber (Knowledge)
   Episode: '#ec4899',      // Pink
   Decision: '#f97316',     // Orange
-  Document: '#94a3b8',     // Slate
-  Agent: '#8b5cf6',        // Violet
-  Task: '#38bdf8',         // Sky Blue
+  Document: '#8a8f98',     // Muted Slate
+  Agent: '#7c3aed',        // Violet
+  Task: '#38bdf8',         // Sky
 };
 
 export const GraphCanvas: React.FC<GraphCanvasProps> = ({
@@ -44,7 +45,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
 
     // Nodes
     graphData.nodes.forEach((n) => {
-      const color = LABEL_COLORS[n.data.label] || '#94a3b8';
+      const color = LABEL_COLORS[n.data.label] || '#8a8f98';
       elements.push({
         group: 'nodes',
         data: {
@@ -78,26 +79,26 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
           selector: 'node',
           style: {
             'background-color': 'data(color)',
-            'width': 22,
-            'height': 22,
+            'width': 20,
+            'height': 20,
             'border-width': 1.5,
-            'border-color': '#ffffff',
-            'border-opacity': 0.25,
+            'border-color': 'rgba(255, 255, 255, 0.2)',
             'transition-property': 'background-color, border-color, border-width, width, height',
-            'transition-duration': 250,
+            'transition-duration': 200,
           },
         },
         {
           selector: 'node[label = "Service"], node[label = "Incident"], node[label = "Procedure"]',
           style: {
             'label': 'data(name)',
-            'color': '#94a3b8',
+            'color': '#d0d6e0',
             'font-size': '10px',
-            'font-family': 'monospace',
+            'font-family': 'Inter, sans-serif',
+            'font-weight': 500,
             'text-valign': 'bottom',
             'text-margin-y': 4,
             'text-background-opacity': 0.85,
-            'text-background-color': '#020617',
+            'text-background-color': '#08090a',
             'text-background-padding': '2px',
             'text-background-shape': 'roundrectangle',
           },
@@ -106,39 +107,39 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
           selector: 'edge',
           style: {
             'width': 1.2,
-            'line-color': '#1e293b',
-            'target-arrow-color': '#334155',
+            'line-color': '#1c1e24',
+            'target-arrow-color': '#2a2d36',
             'target-arrow-shape': 'triangle',
             'curve-style': 'bezier',
             'arrow-scale': 0.7,
-            'opacity': 0.5,
+            'opacity': 0.6,
           },
         },
         {
           selector: '.highlighted-node',
           style: {
             'label': 'data(name)',
-            'color': '#38bdf8',
-            'font-size': '12px',
+            'color': '#ffffff',
+            'font-size': '11px',
             'font-weight': 'bold',
             'text-valign': 'top',
             'text-margin-y': -6,
-            'border-color': '#38bdf8',
-            'border-width': 4,
-            'width': 34,
-            'height': 34,
+            'border-color': '#5e6ad2',
+            'border-width': 3.5,
+            'width': 32,
+            'height': 32,
             'border-opacity': 1,
             'z-index': 999,
-            'text-background-color': '#020617',
-            'text-background-opacity': 0.9,
+            'text-background-color': '#101114',
+            'text-background-opacity': 0.95,
           },
         },
         {
           selector: '.highlighted-edge',
           style: {
-            'width': 3.5,
-            'line-color': '#38bdf8',
-            'target-arrow-color': '#38bdf8',
+            'width': 3,
+            'line-color': '#5e6ad2',
+            'target-arrow-color': '#5e6ad2',
             'opacity': 1,
             'z-index': 998,
           },
@@ -147,8 +148,7 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
           selector: ':selected',
           style: {
             'border-color': '#f59e0b',
-            'border-width': 3.5,
-            'border-opacity': 1,
+            'border-width': 3,
             'label': 'data(name)',
             'color': '#fbbf24',
           },
@@ -158,8 +158,8 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
         name: 'cose',
         animate: false,
         padding: 50,
-        nodeRepulsion: () => 900000,
-        idealEdgeLength: () => 70,
+        nodeRepulsion: () => 850000,
+        idealEdgeLength: () => 65,
         edgeElasticity: () => 100,
         nestingFactor: 1.2,
         gravity: 0.15,
@@ -217,30 +217,31 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden flex flex-col">
-      {/* Top Canvas Bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800/80 z-10 backdrop-blur-sm">
+    <div className="relative w-full h-full linear-surface rounded-xl overflow-hidden flex flex-col bg-[#090a0d]">
+      {/* Top Canvas Bar (Linear Toolbar) */}
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#101114]/90 border-b border-white/[0.06] z-10 backdrop-blur-md">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Live Topology Graph
+            <span className="w-2 h-2 rounded-full bg-[#5e6ad2]" />
+            <span className="text-xs font-medium text-[#f7f8f8]">
+              Topology Graph
             </span>
           </div>
-          <span className="text-xs font-mono text-slate-500 bg-slate-800/80 px-2 py-0.5 rounded">
-            {graphData?.stats.total_nodes ?? 0} Nodes / {graphData?.stats.total_edges ?? 0} Edges
+          <span className="text-[11px] font-mono text-[#8a8f98] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">
+            {graphData?.stats.total_nodes ?? 0} nodes / {graphData?.stats.total_edges ?? 0} edges
           </span>
         </div>
 
         {/* Action Controls */}
         <div className="flex items-center gap-1.5">
-          <div className="flex items-center bg-slate-800/80 rounded-lg p-0.5 border border-slate-700/50 mr-2">
+          {/* Segmented Layout Switcher */}
+          <div className="flex items-center bg-[#08090a] rounded-lg p-0.5 border border-white/[0.06] mr-2">
             {(['cose', 'concentric', 'circle'] as const).map((l) => (
               <button
                 key={l}
                 onClick={() => setLayoutName(l)}
-                className={`px-2 py-1 text-xs font-medium rounded capitalize transition-colors ${
-                  layoutName === l ? 'bg-cyan-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-slate-200'
+                className={`px-2 py-0.5 text-xs font-medium rounded-md capitalize transition-all cursor-pointer ${
+                  layoutName === l ? 'bg-white/[0.1] text-white font-semibold' : 'text-[#8a8f98] hover:text-[#d0d6e0]'
                 }`}
               >
                 {l}
@@ -248,80 +249,89 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
             ))}
           </div>
 
-          <button
-            onClick={handleZoomIn}
-            className="p-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition"
-            title="Zoom In"
-          >
-            <ZoomIn className="w-4 h-4" />
-          </button>
-          <button
-            onClick={handleZoomOut}
-            className="p-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition"
-            title="Zoom Out"
-          >
-            <ZoomOut className="w-4 h-4" />
-          </button>
-          <button
-            onClick={handleFit}
-            className="p-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition"
-            title="Fit to Screen"
-          >
-            <Maximize2 className="w-4 h-4" />
-          </button>
-          <button
-            onClick={handleResetLayout}
-            className="p-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition"
-            title="Rearrange Nodes"
-          >
-            <RefreshCw className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={handleZoomIn}
+              className="p-1 rounded-md text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+              title="Zoom In"
+            >
+              <ZoomIn className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={handleZoomOut}
+              className="p-1 rounded-md text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+              title="Zoom Out"
+            >
+              <ZoomOut className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={handleFit}
+              className="p-1 rounded-md text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+              title="Fit to Screen"
+            >
+              <Maximize2 className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={handleResetLayout}
+              className="p-1 rounded-md text-[#8a8f98] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+              title="Re-layout"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Interactive Cytoscape Canvas */}
-      <div ref={containerRef} className="flex-1 w-full h-full relative cursor-grab active:cursor-grabbing" />
+      {/* Cytoscape Canvas */}
+      <div ref={containerRef} className="flex-1 w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {/* Selected Node Details Drawer */}
+      {/* Selected Node Drawer */}
       {selectedNode && (
-        <div className="absolute bottom-4 left-4 max-w-sm w-full bg-slate-900/95 border border-slate-700/80 rounded-xl p-3.5 shadow-2xl backdrop-blur-md z-20 animate-fade-in text-xs">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-800 mb-2">
-            <div className="flex items-center gap-2">
+        <div className="absolute top-12 left-4 max-w-sm w-72 linear-surface-elevated rounded-xl p-3 space-y-2 z-20 text-xs shadow-2xl animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-1.5">
+            <div className="flex items-center gap-1.5">
               <span
-                className="w-3 h-3 rounded-full"
-                style={{ backgroundColor: LABEL_COLORS[selectedNode.label] || '#94a3b8' }}
+                className="w-2.5 h-2.5 rounded-full"
+                style={{ backgroundColor: selectedNode.color }}
               />
-              <span className="font-semibold text-slate-200">{selectedNode.name}</span>
+              <span className="font-semibold text-white">{selectedNode.name}</span>
             </div>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-800 text-slate-400">
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] text-[#8a8f98]">
               {selectedNode.label}
             </span>
           </div>
 
-          <div className="space-y-1 text-slate-400 max-h-36 overflow-y-auto">
+          <div className="space-y-1 font-mono text-[11px] text-[#8a8f98] max-h-40 overflow-y-auto">
             {Object.entries(selectedNode.properties || {}).map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-2 py-0.5 border-b border-slate-800/40">
-                <span className="text-slate-500 font-mono text-[11px]">{k}:</span>
-                <span className="text-slate-300 font-mono text-[11px] truncate max-w-[180px]">
-                  {typeof v === 'object' ? JSON.stringify(v) : String(v)}
+              <div key={k} className="flex justify-between gap-2 py-0.5 border-b border-white/[0.04]">
+                <span className="text-[#62666d]">{k}:</span>
+                <span className="text-[#d0d6e0] truncate max-w-[140px]" title={String(v)}>
+                  {String(v)}
                 </span>
               </div>
             ))}
           </div>
+
+          <button
+            onClick={() => setSelectedNode(null)}
+            className="w-full py-1 text-center text-[10px] text-[#8a8f98] hover:text-white linear-btn-secondary rounded-md"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 
-      {/* Legend Footer */}
-      <div className="px-4 py-2 bg-slate-900/70 border-t border-slate-800/60 flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
-        <span className="font-semibold text-slate-300 flex items-center gap-1">
-          <Layers className="w-3.5 h-3.5 text-cyan-400" /> Legend:
-        </span>
-        {Object.entries(LABEL_COLORS).slice(0, 7).map(([label, color]) => (
-          <div key={label} className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />
-            <span>{label}</span>
-          </div>
-        ))}
+      {/* Bottom Legend Bar (Linear Subtle Indicators) */}
+      <div className="px-4 py-2 bg-[#101114]/90 border-t border-white/[0.06] flex flex-wrap items-center gap-3 text-[11px] text-[#8a8f98] z-10 backdrop-blur-md">
+        <span className="text-[10px] font-medium uppercase tracking-wider text-[#62666d]">Legend:</span>
+        <div className="flex flex-wrap items-center gap-3">
+          {Object.entries(LABEL_COLORS).slice(0, 7).map(([label, color]) => (
+            <div key={label} className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
+              <span className="text-[#8a8f98]">{label}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

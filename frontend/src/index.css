@@ -1,38 +1,111 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --linear-bg: #08090a;
+    --linear-surface: #101114;
+    --linear-surface-elevated: #16181d;
+    --linear-border: rgba(255, 255, 255, 0.08);
+    --linear-border-hover: rgba(255, 255, 255, 0.15);
+    --linear-text-primary: #f7f8f8;
+    --linear-text-secondary: #d0d6e0;
+    --linear-text-muted: #8a8f98;
+    --linear-accent: #5e6ad2;
+    --linear-accent-hover: #6e79d6;
+  }
+
   body {
-    @apply bg-slate-950 text-slate-100 antialiased overflow-x-hidden;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #08090a;
+    color: #f7f8f8;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  code, pre, kbd {
+    font-family: 'JetBrains Mono', monospace;
   }
 }
 
-/* Custom cyber / dark-ops scrollbar */
+/* Linear Surface Glass & Inset Highlights */
+.linear-surface {
+  background-color: #101114;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.linear-surface-hover {
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.linear-surface-hover:hover {
+  background-color: #14161b;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.linear-surface-elevated {
+  background-color: #16181d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Linear Primary Indigo Button */
+.linear-btn-primary {
+  background: linear-gradient(180deg, #6572db 0%, #5e6ad2 100%);
+  border: 1px solid #4f5abf;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 16px rgba(94, 106, 210, 0.3);
+  color: #ffffff;
+  transition: all 0.15s ease;
+}
+.linear-btn-primary:hover {
+  background: linear-gradient(180deg, #717de2 0%, #6874dc 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 20px rgba(94, 106, 210, 0.45);
+}
+
+/* Linear Secondary Ghost Button */
+.linear-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #d0d6e0;
+  transition: all 0.15s ease;
+}
+.linear-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Linear Subtle Radial Glow Header Background */
+.linear-glow-header {
+  background: radial-gradient(ellipse 60% 80px at 50% -20px, rgba(94, 106, 210, 0.14), transparent 80%);
+}
+
+/* Minimalist Linear Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+  background: rgba(255, 255, 255, 0.25);
 }
 
-/* Glowing pulse for active nodes in Cytoscape */
-@keyframes pulse-cyan {
+/* Subtle Pulse for Active Graph Nodes */
+@keyframes linear-pulse {
   0%, 100% {
-    box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+    box-shadow: 0 0 0 0 rgba(94, 106, 210, 0.5);
   }
   50% {
-    box-shadow: 0 0 25px rgba(6, 182, 212, 0.8);
+    box-shadow: 0 0 0 8px rgba(94, 106, 210, 0);
   }
 }
-
-.glow-active {
-  animation: pulse-cyan 2s infinite;
+.linear-pulse {
+  animation: linear-pulse 2.5s infinite;
 }
