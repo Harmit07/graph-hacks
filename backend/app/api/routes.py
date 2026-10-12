@@ -49,6 +49,8 @@ def health_check():
             "host": f"{settings.FALKORDB_HOST}:{settings.FALKORDB_PORT}",
             "tenants": settings.tenant_list,
             "mock_llm": settings.MOCK_LLM,
+            "openrouter_configured": bool(settings.OPENROUTER_API_KEY),
+            "llm_model": settings.LLM_MODEL,
             "vector_search": settings.USE_VECTOR_SEARCH
         }
     except Exception as e:

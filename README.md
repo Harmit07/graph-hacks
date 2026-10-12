@@ -234,6 +234,16 @@ npm run dev
 # App opens on http://localhost:5173 (proxied to backend on :8000)
 ```
 
+### ⚙️ LLM Configuration (OpenRouter & Free Models)
+Mnemo supports both live LLM reasoning via **OpenRouter** and a 100% deterministic offline demo mode:
+- **Offline Demo Mode (Default)**: Leave `MOCK_LLM=true` in `.env`. Agents execute verified deterministic graph traversals without any external API keys or rate limits.
+- **Live OpenRouter Mode**: Set `MOCK_LLM=false` and provide your `OPENROUTER_API_KEY` in `.env`.
+  - Works with **100% free models** on OpenRouter:
+    - `meta-llama/llama-3.3-70b-instruct:free` (Default)
+    - `google/gemini-2.0-flash-exp:free`
+    - `deepseek/deepseek-r1:free`
+  - Or any model on OpenRouter by updating `LLM_MODEL`.
+
 ---
 
 ## 🎬 The 5-Step Demo Walkthrough

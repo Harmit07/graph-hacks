@@ -52,7 +52,7 @@
 |---|---|---|
 | **Context & Graph Layer** | **FalkorDB** (`falkordb/falkordb:latest`) | Ultra-fast Redis-based graph database with openCypher, graph algorithms, vector indexing, and native multi-graph support. |
 | **Backend API** | **Python 3.11+ / FastAPI** | Async endpoints, Server-Sent Events (SSE) for streaming agent steps, and Pydantic V2 validation. |
-| **Agent Framework** | **Anthropic SDK + Deterministic MOCK_LLM** | Tool-use agent loop with scripted mock mode (`MOCK_LLM=true`) guaranteeing zero offline failures. |
+| **Agent Framework** | **OpenRouter API + Deterministic MOCK_LLM** | Tool-use agent loop with OpenRouter API (supporting free models like Llama 3.3 70B & Gemini 2.0 Flash) and scripted mock mode (`MOCK_LLM=true`) guaranteeing zero offline failures. |
 | **Tool Protocol** | **Model Context Protocol (MCP)** | Standardized tool specification returning results + full Cypher trace metadata. |
 | **Frontend UI** | **Vite + React 19 + TypeScript + Tailwind CSS** | Cyber-dark, operations-center aesthetic with glassmorphism, animated glow badges, and custom scrollbars. |
 | **Graph Canvas** | **Cytoscape.js** | Interactive network canvas with glowing path highlights, custom node styles, and zoom controls. |

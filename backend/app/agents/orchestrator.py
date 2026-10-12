@@ -10,8 +10,47 @@ from app.config import settings
 logger = logging.getLogger(__name__)
 
 
+try:
+    from openai import AsyncOpenAI
+except ImportError:
+    AsyncOpenAI = None
+
+
 def current_time_iso() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+async def call_openrouter_llm(system_prompt: str, user_prompt: str) -> Optional[str]:
+    """
+    Invokes OpenRouter API using the standard OpenAI client protocol.
+    Works with any model specified in LLM_MODEL, including free models like
+    meta-llama/llama-3.3-70b-instruct:free or google/gemini-2.0-flash-exp:free.
+    """
+    if settings.MOCK_LLM or not settings.OPENROUTER_API_KEY or not AsyncOpenAI:
+        return None
+    try:
+        client = AsyncOpenAI(
+            api_key=settings.OPENROUTER_API_KEY,
+            base_url=settings.OPENROUTER_BASE_URL,
+            default_headers={
+                "HTTP-Referer": "https://github.com/harmitjetani/graph-hacks",
+                "X-Title": "Mnemo Incident Response Swarm"
+            }
+        )
+        response = await client.chat.completions.create(
+            model=settings.LLM_MODEL,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt}
+            ],
+            temperature=0.2,
+            max_tokens=700
+        )
+        if response.choices and response.choices[0].message.content:
+            return response.choices[0].message.content.strip()
+    except Exception as e:
+        logger.warning(f"OpenRouter LLM call failed, falling back to deterministic response: {e}")
+    return None
 
 
 class AgentOrchestrator:
@@ -37,6 +76,12 @@ class AgentOrchestrator:
         # -------------------------------------------------------------
         # STEP 1: TRIAGE AGENT
         # -------------------------------------------------------------
+        triage_insight = await call_openrouter_llm(
+            system_prompt="You are an expert SRE on-call Triage Agent. Given an incident alert, provide a 1-sentence analytical triage assessment of urgency and likely domain.",
+            user_prompt=f"Incident Alert: {alert}\nTenant: {tenant_id}"
+        )
+        triage_msg = triage_insight or f"Received alert: '{alert}'. Registering Incident and Task nodes in FalkorDB tenant graph."
+
         yield AgentStepEvent(
             event_id=f"EVT-{int(time.time()*1000)%100000}",
             tenant_id=tenant_id,
@@ -45,7 +90,7 @@ class AgentOrchestrator:
             agent_name="TriageAgent",
             agent_role="triage",
             step_type="thinking",
-            message=f"Received alert: '{alert}'. Registering Incident and Task nodes in FalkorDB tenant graph.",
+            message=triage_msg,
             timestamp=current_time_iso()
         )
         await asyncio.sleep(0.3)
@@ -385,15 +430,35 @@ class AgentOrchestrator:
         team_name = who_res.data.get("team", "Payments Platform Team")
         slack_channel = who_res.data.get("slack", "#ops-payments")
 
-        answer_msg = (
+        doc_title = trace_dec_res.documents_cited[0]['title'] if trace_dec_res.documents_cited else 'DOC-PAY-01'
+
+        default_answer_msg = (
             f"### Incident Diagnosis & Mitigation Plan\n\n"
             f"**Root Cause Hypothesis:** Saturation of `{target_dep}` connection pool triggered by downstream retry pressure, impacting `{suspect_service}`.\n\n"
             f"**Blast Radius:** {blast_res.summary}\n\n"
             f"**Recommended Runbook ({proc_data.get('id')} - {proc_data.get('success_rate')} Success Rate):**\n"
             f"{steps_text}\n\n"
             f"**Assigned Subject Matter Expert:** {expert_name} ({team_name}, {slack_channel})\n"
-            f"**Provenance:** Derived from `{trace_dec_res.documents_cited[0]['title'] if trace_dec_res.documents_cited else 'DOC-PAY-01'}`"
+            f"**Provenance:** Derived from `{doc_title}`"
         )
+
+        llm_answer = await call_openrouter_llm(
+            system_prompt=(
+                "You are an expert SRE Responder Agent. Given topological graph findings and the highest-scoring runbook from procedural memory, "
+                "formulate a clean, authoritative markdown incident diagnosis, blast radius, actionable mitigation steps, and assigned SME."
+            ),
+            user_prompt=(
+                f"Incident Alert: {alert}\n"
+                f"Root Cause Bottleneck: {target_dep}\n"
+                f"Impacted Services: {blast_res.summary}\n"
+                f"Procedure ID: {proc_data.get('id')} ({proc_data.get('name')})\n"
+                f"Historical Success Rate: {proc_data.get('success_rate')}\n"
+                f"Runbook Steps:\n{steps_text}\n"
+                f"Subject Matter Expert: {expert_name} ({team_name}, {slack_channel})\n"
+                f"Provenance: Derived from {doc_title}"
+            )
+        )
+        answer_msg = llm_answer or default_answer_msg
 
         yield AgentStepEvent(
             event_id=f"EVT-{int(time.time()*1000)%100000}",
@@ -474,6 +539,12 @@ class AgentOrchestrator:
         )
 
         # 3. Supersede outdated fact
+        historian_fact_insight = await call_openrouter_llm(
+            system_prompt="You are an SRE Historian Agent. Synthesize a concise 1-sentence infrastructure fact describing the resolution and state update.",
+            user_prompt=f"Incident: {incident_id}\nProcedure Applied: {procedure_id}\nFix Description: {fix_description}"
+        )
+        new_fact_stmt = historian_fact_insight or f"payment-router pool stabilized via {procedure_id}; {fix_description}"
+
         yield AgentStepEvent(
             event_id=f"EVT-{int(time.time()*1000)%100000}",
             tenant_id=tenant_id,
@@ -487,7 +558,7 @@ class AgentOrchestrator:
             tool_args={
                 "tenant_id": tenant_id,
                 "old_fact_id": "FACT-PAY-01",
-                "new_fact_statement": f"payment-router pool stabilized via {procedure_id}; {fix_description}",
+                "new_fact_statement": new_fact_stmt,
                 "episode_id": ep_res.data.get("episode_id")
             },
             timestamp=current_time_iso()
@@ -495,7 +566,7 @@ class AgentOrchestrator:
         sup_res = tools.supersede_fact(
             tenant_id=tenant_id,
             old_fact_id="FACT-PAY-01",
-            new_fact_statement=f"payment-router pool stabilized via {procedure_id}; {fix_description}",
+            new_fact_statement=new_fact_stmt,
             episode_id=ep_res.data.get("episode_id"),
             source=incident_id
         )

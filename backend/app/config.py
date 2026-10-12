@@ -12,8 +12,10 @@ class Settings(BaseSettings):
     TENANTS: str = "acme,globex"
 
     MOCK_LLM: bool = True
+    OPENROUTER_API_KEY: str = ""
+    OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
     ANTHROPIC_API_KEY: str = ""
-    LLM_MODEL: str = "claude-3-7-sonnet-20250219"
+    LLM_MODEL: str = "meta-llama/llama-3.3-70b-instruct:free"
 
     USE_VECTOR_SEARCH: bool = True
     EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
