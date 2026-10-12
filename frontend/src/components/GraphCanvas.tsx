@@ -74,6 +74,10 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
     const cy = cytoscape({
       container: containerRef.current,
       elements: elements,
+      minZoom: 0.35,
+      maxZoom: 2.8,
+      wheelSensitivity: 0.25,
+      boxSelectionEnabled: false,
       style: [
         {
           selector: 'node',
@@ -184,6 +188,28 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
       }
     });
 
+    // Double-tap/click canvas background to instantly reset and fit view
+    cy.on('dbltap', (evt) => {
+      if (evt.target === cy) {
+        cy.fit(undefined, 40);
+        cy.center();
+      }
+    });
+
+    // Automatically fit and center on initial layout completion
+    cy.one('layoutstop', () => {
+      cy.fit(undefined, 40);
+      cy.center();
+    });
+
+    // Fallback timer for layouts that don't trigger layoutstop
+    setTimeout(() => {
+      if (cy && !cy.destroyed()) {
+        cy.fit(undefined, 40);
+        cy.center();
+      }
+    }, 150);
+
     cyRef.current = cy;
 
     return () => {
@@ -209,11 +235,48 @@ export const GraphCanvas: React.FC<GraphCanvasProps> = ({
     });
   }, [highlightedNodeIds, highlightedEdgeIds]);
 
-  const handleZoomIn = () => cyRef.current?.zoom(cyRef.current.zoom() * 1.25);
-  const handleZoomOut = () => cyRef.current?.zoom(cyRef.current.zoom() * 0.8);
-  const handleFit = () => cyRef.current?.fit();
+  const handleZoomIn = () => {
+    if (!cyRef.current) return;
+    const cy = cyRef.current;
+    const current = cy.zoom();
+    const target = Math.min(current * 1.25, 2.8);
+    cy.zoom({ level: target, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+  };
+
+  const handleZoomOut = () => {
+    if (!cyRef.current) return;
+    const cy = cyRef.current;
+    const current = cy.zoom();
+    const target = Math.max(current * 0.8, 0.35);
+    cy.zoom({ level: target, renderedPosition: { x: cy.width() / 2, y: cy.height() / 2 } });
+  };
+
+  const handleFit = () => {
+    if (!cyRef.current) return;
+    cyRef.current.fit(undefined, 40);
+    cyRef.current.center();
+  };
+
   const handleResetLayout = () => {
-    cyRef.current?.layout({ name: layoutName, animate: true }).run();
+    if (!cyRef.current) return;
+    const cy = cyRef.current;
+    const layout = cy.layout({
+      name: layoutName,
+      animate: true,
+      animationDuration: 350,
+      padding: 40,
+      ...(layoutName === 'cose' ? {
+        nodeRepulsion: () => 850000,
+        idealEdgeLength: () => 65,
+        edgeElasticity: () => 100,
+        gravity: 0.15,
+      } : {}),
+    });
+    layout.one('layoutstop', () => {
+      cy.fit(undefined, 40);
+      cy.center();
+    });
+    layout.run();
   };
 
   return (
