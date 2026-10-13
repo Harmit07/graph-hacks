@@ -70,7 +70,7 @@ export const PriorityMediumIcon: React.FC<IconProps> = ({ className = '', size =
     viewBox="0 0 16 16"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className={`text-[#8b95e8] shrink-0 ${className}`}
+    className={`text-[#6ec4be] shrink-0 ${className}`}
   >
     <path d="M3 10.5H13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     <path d="M3 6H13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -138,9 +138,9 @@ export const StatusDoneIcon: React.FC<IconProps> = ({ className = '', size = 14 
     viewBox="0 0 16 16"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className={`text-[#5e6ad2] shrink-0 ${className}`}
+    className={`text-[#3F9C96] shrink-0 ${className}`}
   >
-    <circle cx="8" cy="8" r="6" fill="#5e6ad2" />
+    <circle cx="8" cy="8" r="6" fill="#3F9C96" />
     <path d="M5.5 8L7.2 9.7L10.5 6.3" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -424,6 +424,19 @@ export const PlayScenarioIcon: React.FC<IconProps> = ({ className = '', size = 1
   </svg>
 );
 
+export const StopIcon: React.FC<IconProps> = ({ className = '', size = 12 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="currentColor" />
+  </svg>
+);
+
 export const ZoomInIcon: React.FC<IconProps> = ({ className = '', size = 14 }) => (
   <svg
     width={size}
@@ -471,6 +484,76 @@ export const FitIcon: React.FC<IconProps> = ({ className = '', size = 14 }) => (
   </svg>
 );
 
+export const WebhookIcon: React.FC<IconProps> = ({ className = '', size = 14 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path d="M12 4.5C12 3.12 10.88 2 9.5 2C8.12 2 7 3.12 7 4.5C7 5.88 8.12 7 9.5 7C10.88 7 12 5.88 12 4.5Z" stroke="currentColor" strokeWidth="1.3" />
+    <path d="M4 11.5C4 10.12 2.88 9 1.5 9C0.12 9 -1 10.12 -1 11.5C-1 12.88 0.12 14 1.5 14C2.88 14 4 12.88 4 11.5Z" transform="translate(3 -2)" stroke="currentColor" strokeWidth="1.3" />
+    <path d="M7 4.5H4C2.9 4.5 2 5.4 2 6.5V9.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    <path d="M9.5 7V10C9.5 11.1 10.4 12 11.5 12H13.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+  </svg>
+);
+
+export const DownloadIcon: React.FC<IconProps> = ({ className = '', size = 14 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M2.5 11.5V13C2.5 13.3 2.7 13.5 3 13.5H13C13.3 13.5 13.5 13.3 13.5 13V11.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+  </svg>
+);
+
+export const CopyIcon: React.FC<IconProps> = ({ className = '', size = 14 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" strokeWidth="1.3" />
+    <path d="M3.5 10.5H3C2.45 10.5 2 10.05 2 9.5V3C2 2.45 2.45 2 3 2H9.5C10.05 2 10.5 2.45 10.5 3V3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+  </svg>
+);
+
+export const ThumbUpIcon: React.FC<IconProps> = ({ className = '', size = 13 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path d="M5 6.5V13.5M2 7.5V13.5H5V6.5H3C2.45 6.5 2 6.95 2 7.5ZM5 6.5L8.5 2.5C8.8 2.5 9 2.7 9 3V5.5H13C13.55 5.5 14 5.95 14 6.5L13 11.5C12.9 12.1 12.4 12.5 11.8 12.5H5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const ThumbDownIcon: React.FC<IconProps> = ({ className = '', size = 13 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path d="M5 9.5V2.5M2 8.5V2.5H5V9.5H3C2.45 9.5 2 9.05 2 8.5ZM5 9.5L8.5 13.5C8.8 13.5 9 13.3 9 13V10.5H13C13.55 10.5 14 10.05 14 9.5L13 4.5C12.9 3.9 12.4 3.5 11.8 3.5H5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 // 5. Authentic Linear-style Assignee / Agent Avatar with role initials
 
 interface AgentAvatarProps {
@@ -481,7 +564,7 @@ interface AgentAvatarProps {
 
 const AGENT_AVATAR_CONFIG: Record<string, { initials: string; ringColor: string; bg: string }> = {
   TriageAgent: { initials: 'TL', ringColor: 'ring-sky-500/40 text-sky-300', bg: 'bg-sky-950/60' },
-  InvestigatorAgent: { initials: 'GI', ringColor: 'ring-[#5e6ad2]/50 text-[#8b95e8]', bg: 'bg-[#1b1d30]' },
+  InvestigatorAgent: { initials: 'GI', ringColor: 'ring-[#3F9C96]/50 text-[#6ec4be]', bg: 'bg-[#0f1f1e]' },
   ResponderAgent: { initials: 'RR', ringColor: 'ring-teal-500/30 text-teal-200', bg: 'bg-[#12181a]' },
   HistorianAgent: { initials: 'HM', ringColor: 'ring-amber-500/40 text-amber-300', bg: 'bg-amber-950/60' },
 };
@@ -503,3 +586,51 @@ export const LinearAgentAvatar: React.FC<AgentAvatarProps> = ({ name, size = 18,
     </div>
   );
 };
+
+export const PlusIcon: React.FC<IconProps> = ({ className = '', size = 14 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path d="M8 3.5V12.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    <path d="M3.5 8H12.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+  </svg>
+);
+
+export const MaximizeIcon: React.FC<IconProps> = ({ className = '', size = 13 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path d="M2.5 6V2.5H6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M13.5 6V2.5H10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M2.5 10V13.5H6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M13.5 10V13.5H10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const MinimizeIcon: React.FC<IconProps> = ({ className = '', size = 13 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path d="M6 2.5V6H2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M10 2.5V6H13.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M6 13.5V10H2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M10 13.5V10H13.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+

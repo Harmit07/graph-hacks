@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 import time
 from typing import AsyncGenerator, Dict, Any, List, Optional
 from app.agents.models import AgentStepEvent, IncidentResponse, IncidentTrace, ResolutionResult
@@ -8,6 +9,17 @@ from app.mcp import tools
 from app.config import settings
 
 logger = logging.getLogger(__name__)
+
+
+async def _pace_step(seconds: float = 0.85):
+    """
+    Paces streaming events for high-clarity live demo visualization.
+    Fast in unit tests, human-observable in live browser sessions.
+    """
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        await asyncio.sleep(0.005)
+    else:
+        await asyncio.sleep(seconds)
 
 
 try:
@@ -93,7 +105,7 @@ class AgentOrchestrator:
             message=triage_msg,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.3)
+        await _pace_step(0.85)
 
         # Write Incident node in graph
         g.query(
@@ -134,7 +146,7 @@ class AgentOrchestrator:
             tool_result=create_task_res,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(0.9)
 
         # Query similar past incidents
         yield AgentStepEvent(
@@ -163,7 +175,7 @@ class AgentOrchestrator:
             tool_result=sim_res,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(0.9)
 
         # Link Incident to Suspect Service if identified
         suspect_service = "checkout-service"
@@ -204,7 +216,7 @@ class AgentOrchestrator:
             to_agent="InvestigatorAgent",
             reason=f"Suspect service identified: {suspect_service}. Need blast radius and root cause graph walk."
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(1.0)
 
         # -------------------------------------------------------------
         # STEP 2: INVESTIGATOR AGENT
@@ -220,7 +232,7 @@ class AgentOrchestrator:
             message=f"Received handoff from TriageAgent. Investigating blast radius for '{suspect_service}' and querying knowledge graph for owners & facts.",
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.3)
+        await _pace_step(0.85)
 
         # Blast radius tool
         yield AgentStepEvent(
@@ -249,7 +261,7 @@ class AgentOrchestrator:
             tool_result=blast_res,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(0.95)
 
         # Who knows about this service
         target_dep = "payment-router" if suspect_service == "checkout-service" else suspect_service
@@ -279,7 +291,7 @@ class AgentOrchestrator:
             tool_result=who_res,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(0.85)
 
         # Recall active facts about target service
         yield AgentStepEvent(
@@ -308,7 +320,7 @@ class AgentOrchestrator:
             tool_result=facts_res,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(0.9)
 
         # Log Investigator Episode
         tools.write_episode(
@@ -338,7 +350,7 @@ class AgentOrchestrator:
             to_agent="ResponderAgent",
             reason=f"Bottleneck localized to {target_dep}. Need remediation procedure scoring and execution steps."
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(1.0)
 
         # -------------------------------------------------------------
         # STEP 3: RESPONDER AGENT
@@ -354,7 +366,7 @@ class AgentOrchestrator:
             message=f"Evaluating procedural memory for highest success-rate remediation of payment latency.",
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.3)
+        await _pace_step(0.85)
 
         # Get best procedure tool
         yield AgentStepEvent(
@@ -383,7 +395,7 @@ class AgentOrchestrator:
             tool_result=proc_res,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(0.95)
 
         # Walk Decision & Document Provenance
         yield AgentStepEvent(
@@ -412,7 +424,7 @@ class AgentOrchestrator:
             tool_result=trace_dec_res,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(0.95)
 
         # Log Responder Episode
         tools.write_episode(
@@ -498,7 +510,7 @@ class AgentOrchestrator:
             message=f"Incident '{incident_id}' marked resolved. Starting memory consolidation: converting session episodes into persistent facts and updating procedural counts.",
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.3)
+        await _pace_step(0.85)
 
         # 1. Update procedure outcome in graph
         yield AgentStepEvent(
@@ -527,7 +539,7 @@ class AgentOrchestrator:
             tool_result=proc_outcome_res,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(0.9)
 
         # 2. Write newly consolidated episode
         ep_res = tools.write_episode(
@@ -582,7 +594,7 @@ class AgentOrchestrator:
             tool_result=sup_res,
             timestamp=current_time_iso()
         )
-        await asyncio.sleep(0.4)
+        await _pace_step(0.9)
 
         # 4. Mark Incident resolved in graph and link to procedure
         g = get_graph(tenant_id)

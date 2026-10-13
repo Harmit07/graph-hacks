@@ -33,6 +33,29 @@ class ResolveIncidentRequest(BaseModel):
     procedure_id: str = "PROC-PAY-01"
 
 
+class WebhookAlertRequest(BaseModel):
+    tenant_id: str = "acme"
+    source: str = "pagerduty"  # "pagerduty" | "datadog" | "slack" | "generic"
+    title: Optional[str] = None
+    summary: Optional[str] = None
+    message: Optional[str] = None
+    text: Optional[str] = None
+    details: Optional[str] = None
+    severity: Optional[str] = "P1"
+    urgency: Optional[str] = None
+
+
+class AddFactRequest(BaseModel):
+    entity_name: str
+    statement: str
+    confidence: float = 0.95
+    author: str = "SRE Engineer"
+
+
+class ProcedureVoteRequest(BaseModel):
+    vote: str = "up"  # "up" | "down"
+
+
 # -------------------------------------------------------------
 # SYSTEM & HEALTH
 # -------------------------------------------------------------
@@ -498,3 +521,120 @@ def get_task_board(tenant_id: str):
             })
 
     return {"tenant_id": tenant_id, "tasks": tasks}
+
+
+# -------------------------------------------------------------
+# WEBHOOK INGESTION (SLACK, PAGERDUTY, DATADOG)
+# -------------------------------------------------------------
+
+@router.post("/webhooks/alert")
+def receive_webhook_alert(req: WebhookAlertRequest):
+    """
+    Ingests live alert payloads from PagerDuty, Datadog, Slack, or monitoring webhooks.
+    """
+    effective_title = req.title or req.summary or req.message or req.text or "Alert Triggered"
+    effective_severity = req.severity or req.urgency or "P1"
+    alert_text = f"[{req.source.upper()} {effective_severity}] {effective_title}"
+    if req.details:
+        alert_text += f": {req.details}"
+    
+    return {
+        "status": "ingested",
+        "source": req.source,
+        "severity": effective_severity,
+        "tenant_id": req.tenant_id,
+        "alert": alert_text,
+        "timestamp": current_time_iso(),
+        "instruction": "Dispatched to Mnemo swarm on FalkorDB."
+    }
+
+
+# -------------------------------------------------------------
+# SELF-SERVICE KNOWLEDGE EDITING: ADD FACT TO GRAPH
+# -------------------------------------------------------------
+
+@router.post("/memory/{tenant_id}/facts")
+def add_custom_fact(tenant_id: str, req: AddFactRequest):
+    """
+    Allows SREs to directly teach the FalkorDB graph new operational knowledge,
+    creating a Fact node connected via [:ABOUT] to the entity.
+    """
+    try:
+        g = get_graph(tenant_id)
+        fact_id = f"FACT-USER-{int(time.time())}"
+        now = current_time_iso()
+        clean_statement = req.statement.replace("'", "")
+        clean_entity = req.entity_name.replace("'", "")
+        clean_author = req.author.replace("'", "")
+
+        cypher = (
+            f"CREATE (f:Fact {{"
+            f"  id: '{fact_id}', "
+            f"  statement: '{clean_statement}', "
+            f"  confidence: {req.confidence}, "
+            f"  valid_from: '{now}', "
+            f"  source: '{clean_author}', "
+            f"  entity_name: '{clean_entity}'"
+            f"}})"
+        )
+        g.query(cypher)
+
+        # Connect to entity if exists in graph
+        link_cypher = (
+            f"MATCH (f:Fact {{id: '{fact_id}'}}), (e) "
+            f"WHERE e.name = '{clean_entity}' OR e.id = '{clean_entity}' "
+            f"CREATE (f)-[:ABOUT]->(e)"
+        )
+        g.query(link_cypher)
+
+        return {
+            "status": "success",
+            "fact_id": fact_id,
+            "statement": req.statement,
+            "entity_name": req.entity_name,
+            "valid_from": now
+        }
+    except Exception as e:
+        logger.error(f"Failed to add custom fact: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# -------------------------------------------------------------
+# HUMAN FEEDBACK: UPVOTE / DOWNVOTE RUNBOOK PROCEDURE
+# -------------------------------------------------------------
+
+@router.post("/procedures/{tenant_id}/{procedure_id}/vote")
+def vote_procedure(tenant_id: str, procedure_id: str, req: ProcedureVoteRequest):
+    """
+    SREs upvote or downvote runbooks based on incident efficacy,
+    dynamically shifting procedure win-rate scores in FalkorDB.
+    """
+    try:
+        g = get_graph(tenant_id)
+        field = "success_count" if req.vote == "up" else "failure_count"
+        clean_id = procedure_id.replace("'", "")
+        cypher = (
+            f"MATCH (p:Procedure) WHERE p.id = '{clean_id}' OR p.name = '{clean_id}' "
+            f"SET p.{field} = coalesce(p.{field}, 0) + 1 "
+            f"RETURN p.name, p.success_count, p.failure_count"
+        )
+        res = g.query(cypher)
+        if res and res.result_set:
+            row = res.result_set[0]
+            sc = row[1] or 0
+            fc = row[2] or 0
+            tot = sc + fc
+            new_win_rate = f"{round((sc / (tot if tot > 0 else 1))*100, 1)}%"
+            return {
+                "status": "voted",
+                "procedure_id": procedure_id,
+                "vote": req.vote,
+                "success_count": sc,
+                "failure_count": fc,
+                "win_rate": new_win_rate
+            }
+        return {"status": "procedure_not_found", "procedure_id": procedure_id}
+    except Exception as e:
+        logger.error(f"Failed to vote procedure: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+

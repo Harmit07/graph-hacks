@@ -43,7 +43,7 @@ export const TaskBoard: React.FC<TaskBoardProps> = ({ tasks }) => {
       {/* Linear Panel Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-[#101114] border-b border-white/[0.06]">
         <div className="flex items-center gap-2">
-          <LayersIcon size={14} className="text-[#5e6ad2]" />
+          <LayersIcon size={14} className="text-[#3F9C96]" />
           <h3 className="text-xs font-semibold text-[#f7f8f8] tracking-tight">Active Task Pipeline</h3>
         </div>
         <span className="text-[11px] font-mono text-[#8a8f98] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">
@@ -100,10 +100,10 @@ export const TaskBoard: React.FC<TaskBoardProps> = ({ tasks }) => {
                     <LinearAgentAvatar name={fromAgent} size={15} />
                     <span className="text-[#8a8f98]">{fromAgent}</span>
                   </div>
-                  <ArrowRightIcon size={11} className="text-[#5e6ad2]" />
+                  <ArrowRightIcon size={11} className="text-[#3F9C96]" />
                   <div className="flex items-center gap-1.5">
                     <LinearAgentAvatar name={toAgent} size={15} />
-                    <span className="text-[#8b95e8] font-medium">{toAgent}</span>
+                    <span className="text-[#6ec4be] font-medium">{toAgent}</span>
                   </div>
                 </div>
 

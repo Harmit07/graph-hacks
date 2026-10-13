@@ -62,7 +62,7 @@ export const SessionControls: React.FC<SessionControlsProps> = ({
             className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium linear-btn-secondary hover:text-white disabled:opacity-50 cursor-pointer active:scale-[0.98]"
             title="Session 2: New session with zero memory, recalling prior procedure from FalkorDB graph"
           >
-            <GitForkIcon size={13} className="text-[#8b95e8]" />
+            <GitForkIcon size={13} className="text-[#6ec4be]" />
             <span>Verify Recall: Fresh Session ID</span>
           </button>
         </div>
@@ -97,7 +97,7 @@ export const SessionControls: React.FC<SessionControlsProps> = ({
             value={customAlert}
             onChange={(e) => setCustomAlert(e.target.value)}
             disabled={isStreaming}
-            className="w-full bg-[#08090a] border border-white/[0.08] hover:border-white/[0.12] rounded-lg pl-8.5 pr-14 py-1.5 text-xs text-[#f7f8f8] placeholder-[#62666d] focus:outline-none focus:border-[#5e6ad2] focus:ring-1 focus:ring-[#5e6ad2]/40 transition"
+            className="w-full bg-[#08090a] border border-white/[0.08] hover:border-white/[0.12] rounded-lg pl-8.5 pr-14 py-1.5 text-xs text-[#f7f8f8] placeholder-[#62666d] focus:outline-none focus:border-[#3F9C96] focus:ring-1 focus:ring-[#3F9C96]/40 transition"
           />
           <kbd className="absolute right-2.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/[0.05] border border-white/[0.08] text-[#8a8f98] pointer-events-none">
             ⏎ Enter

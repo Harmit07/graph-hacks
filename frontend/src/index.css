@@ -10,8 +10,8 @@
     --linear-text-primary: #f7f8f8;
     --linear-text-secondary: #d0d6e0;
     --linear-text-muted: #8a8f98;
-    --linear-accent: #5e6ad2;
-    --linear-accent-hover: #6e79d6;
+    --linear-accent: #3F9C96;
+    --linear-accent-hover: #4ba8a2;
   }
 
   body {
@@ -50,17 +50,17 @@
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
-/* Linear Primary Indigo Button */
+/* Linear Primary Teal #3F9C96 Button */
 .linear-btn-primary {
-  background: linear-gradient(180deg, #6572db 0%, #5e6ad2 100%);
-  border: 1px solid #4f5abf;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 16px rgba(94, 106, 210, 0.3);
+  background: linear-gradient(180deg, #4ba8a2 0%, #3F9C96 100%);
+  border: 1px solid #33817c;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 16px rgba(63, 156, 150, 0.3);
   color: #ffffff;
   transition: all 0.15s ease;
 }
 .linear-btn-primary:hover {
-  background: linear-gradient(180deg, #717de2 0%, #6874dc 100%);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 20px rgba(94, 106, 210, 0.45);
+  background: linear-gradient(180deg, #59b8b2 0%, #46a39d 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 20px rgba(63, 156, 150, 0.45);
 }
 
 /* Linear Secondary Ghost Button */
@@ -78,7 +78,7 @@
 
 /* Linear Subtle Radial Glow Header Background */
 .linear-glow-header {
-  background: radial-gradient(ellipse 60% 80px at 50% -20px, rgba(94, 106, 210, 0.14), transparent 80%);
+  background: radial-gradient(ellipse 60% 80px at 50% -20px, rgba(63, 156, 150, 0.15), transparent 80%);
 }
 
 /* Minimalist Linear Scrollbar */
@@ -100,12 +100,24 @@
 /* Subtle Pulse for Active Graph Nodes */
 @keyframes linear-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(94, 106, 210, 0.5);
+    box-shadow: 0 0 0 0 rgba(63, 156, 150, 0.5);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(94, 106, 210, 0);
+    box-shadow: 0 0 0 8px rgba(63, 156, 150, 0);
   }
 }
 .linear-pulse {
   animation: linear-pulse 2.5s infinite;
+}
+
+/* Modal Background Scroll Lock */
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+.modal-backdrop-lock {
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch;
 }

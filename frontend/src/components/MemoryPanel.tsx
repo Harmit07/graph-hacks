@@ -5,17 +5,26 @@ import {
   BookIcon, 
   RotateIcon, 
   GitForkIcon,
-  LinearAgentAvatar 
+  LinearAgentAvatar,
+  ThumbUpIcon,
+  ThumbDownIcon
 } from './LinearIcons';
 import type { MemoryData } from '../types';
 
 interface MemoryPanelProps {
   memoryData: MemoryData | null;
+  currentTenant?: string;
   onRefresh?: () => void;
 }
 
-export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh }) => {
+export const MemoryPanel: React.FC<MemoryPanelProps> = ({ 
+  memoryData, 
+  currentTenant = 'acme',
+  onRefresh 
+}) => {
   const [activeTab, setActiveTab] = useState<'episodic' | 'semantic' | 'procedural'>('semantic');
+  const [votedProcedures, setVotedProcedures] = useState<Record<string, 'up' | 'down'>>({});
+  const [localProcs, setLocalProcs] = useState<Record<string, { sc: number; fc: number; rate: string }>>({});
 
   if (!memoryData) {
     return (
@@ -24,6 +33,26 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
       </div>
     );
   }
+
+  const handleVoteProcedure = async (procId: string, vote: 'up' | 'down') => {
+    setVotedProcedures((prev) => ({ ...prev, [procId]: vote }));
+    try {
+      const res = await fetch(`/api/procedures/${currentTenant}/${procId}/vote`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vote }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setLocalProcs((prev) => ({
+          ...prev,
+          [procId]: { sc: data.success_count, fc: data.failure_count, rate: data.win_rate },
+        }));
+      }
+    } catch (err) {
+      console.error('Failed to vote procedure:', err);
+    }
+  };
 
   return (
     <div className="flex flex-col h-full linear-surface rounded-xl overflow-hidden">
@@ -53,7 +82,7 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                 : 'text-[#8a8f98] hover:text-[#d0d6e0] hover:bg-white/[0.04]'
             }`}
           >
-            <BookIcon size={12} className="text-[#8b95e8]" />
+            <BookIcon size={12} className="text-[#3F9C96]" />
             <span>Runbook Registry</span>
             <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-white/[0.06] text-[#d0d6e0]">
               {memoryData.procedural.count}
@@ -112,7 +141,7 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                     </span>
                     {fact.is_active ? (
                       <span className="flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-white/[0.05] text-[#f7f8f8] border border-white/[0.08]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#5e6ad2]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#3F9C96]" />
                         <span>Active Truth</span>
                       </span>
                     ) : (
@@ -132,7 +161,7 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                 {fact.supersedes_fact_id && (
                   <div className="mt-2 p-2 bg-[#08090a] rounded border border-white/[0.04] text-[10px] font-mono space-y-0.5">
                     <div className="text-[#8a8f98] flex items-center gap-1.5">
-                      <GitForkIcon size={11} className="text-[#5e6ad2]" />
+                      <GitForkIcon size={11} className="text-[#3F9C96]" />
                       <span>Superseded Prior Fact ID:</span>
                       <span className="text-[#f7f8f8]">{fact.supersedes_fact_id}</span>
                     </div>
@@ -143,49 +172,85 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
           </div>
         )}
 
-        {/* PROCEDURAL TAB */}
+        {/* PROCEDURAL TAB WITH HUMAN FEEDBACK VOTING */}
         {activeTab === 'procedural' && (
           <div className="space-y-2.5">
             <div className="text-[11px] text-[#8a8f98] bg-[#08090a] border border-white/[0.06] rounded-lg p-2.5 leading-relaxed">
-              Runbooks are scored by historical outcome: <code className="text-[#f7f8f8] font-mono">success_count / (success_count + failure_count + 1)</code>. Successful resolutions increment scores; failed procedures get deprioritized.
+              Runbooks are scored by historical outcome: <code className="text-[#f7f8f8] font-mono">success_count / (success_count + failure_count + 1)</code>. Engineers can upvote or downvote runbook efficacy to tune prioritization directly in FalkorDB.
             </div>
 
-            {memoryData.procedural.items.map((proc) => (
-              <div
-                key={proc.id}
-                className="p-3 bg-[#121316] border border-white/[0.08] hover:border-white/[0.14] rounded-lg space-y-2 transition-all"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-[#8a8f98] bg-white/[0.04] px-1.5 py-0.5 rounded border border-white/[0.06]">
-                      {proc.id}
-                    </span>
-                    <span className="font-medium text-[#f7f8f8]">{proc.name}</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-white/[0.05] text-[#d0d6e0] border border-white/[0.08]">
-                      {proc.success_rate} Win Rate
-                    </span>
-                  </div>
-                </div>
+            {memoryData.procedural.items.map((proc) => {
+              const local = localProcs[proc.id];
+              const wins = local ? local.sc : proc.success_count;
+              const fails = local ? local.fc : proc.failure_count;
+              const winRate = local ? local.rate : proc.success_rate;
+              const voted = votedProcedures[proc.id];
 
-                <div className="flex items-center gap-4 text-[10px] font-mono text-[#8a8f98]">
-                  <span>Wins: <strong className="text-[#f7f8f8]">{proc.success_count}</strong></span>
-                  <span>Fails: <strong className="text-[#8a8f98]">{proc.failure_count}</strong></span>
-                  <span>Domain: <strong className="text-[#d0d6e0]">{proc.incident_type}</strong></span>
-                </div>
-
-                {/* First Step */}
-                {proc.first_step && (
-                  <div className="p-2 bg-[#08090a] rounded border border-white/[0.04] space-y-1">
-                    <span className="text-[10px] font-mono text-[#62666d] uppercase tracking-wider block">Initial Step:</span>
-                    <div className="text-[11px] text-[#d0d6e0] font-mono">
-                      {proc.first_step}
+              return (
+                <div
+                  key={proc.id}
+                  className="p-3 bg-[#121316] border border-white/[0.08] hover:border-white/[0.14] rounded-lg space-y-2 transition-all"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] text-[#8a8f98] bg-white/[0.04] px-1.5 py-0.5 rounded border border-white/[0.06]">
+                        {proc.id}
+                      </span>
+                      <span className="font-medium text-[#f7f8f8]">{proc.name}</span>
+                    </div>
+                    
+                    {/* Human Feedback Upvote / Downvote Buttons */}
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-white/[0.05] text-[#3F9C96] border border-white/[0.08]">
+                        {winRate} Win Rate
+                      </span>
+                      <div className="flex items-center gap-1 border-l border-white/[0.08] pl-2">
+                        <button
+                          onClick={() => handleVoteProcedure(proc.id, 'up')}
+                          disabled={!!voted}
+                          className={`p-1 rounded text-xs transition cursor-pointer ${
+                            voted === 'up'
+                              ? 'bg-[#3F9C96]/20 text-[#3F9C96]'
+                              : 'text-[#8a8f98] hover:text-[#3F9C96] hover:bg-white/[0.05]'
+                          }`}
+                          title="Upvote runbook effectiveness (+1 win)"
+                        >
+                          <ThumbUpIcon size={12} />
+                        </button>
+                        <button
+                          onClick={() => handleVoteProcedure(proc.id, 'down')}
+                          disabled={!!voted}
+                          className={`p-1 rounded text-xs transition cursor-pointer ${
+                            voted === 'down'
+                              ? 'bg-rose-500/20 text-rose-400'
+                              : 'text-[#8a8f98] hover:text-rose-400 hover:bg-white/[0.05]'
+                          }`}
+                          title="Downvote runbook (failed during incident)"
+                        >
+                          <ThumbDownIcon size={12} />
+                        </button>
+                      </div>
                     </div>
                   </div>
-                )}
-              </div>
-            ))}
+
+                  <div className="flex items-center gap-4 text-[10px] font-mono text-[#8a8f98]">
+                    <span>Wins: <strong className="text-[#f7f8f8]">{wins}</strong></span>
+                    <span>Fails: <strong className="text-[#8a8f98]">{fails}</strong></span>
+                    <span>Domain: <strong className="text-[#d0d6e0]">{proc.incident_type}</strong></span>
+                  </div>
+
+                  {/* First Step */}
+                  {proc.first_step && (
+                    <div className="p-2 bg-[#08090a] rounded border border-white/[0.04] space-y-1">
+                      <span className="text-[10px] font-mono text-[#62666d] uppercase tracking-wider block">Initial Step:</span>
+                      <div className="text-[11px] text-[#d0d6e0] font-mono">
+                        {proc.first_step}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 
@@ -208,7 +273,7 @@ export const MemoryPanel: React.FC<MemoryPanelProps> = ({ memoryData, onRefresh 
                     </span>
                     <div className="flex items-center gap-1.5">
                       <LinearAgentAvatar name={ep.agent} size={15} />
-                      <span className="text-[11px] font-mono text-[#8b95e8]">
+                      <span className="text-[11px] font-mono text-[#3F9C96]">
                         {ep.agent}
                       </span>
                     </div>

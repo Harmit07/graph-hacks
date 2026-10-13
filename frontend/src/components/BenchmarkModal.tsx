@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 import { GaugeIcon, PlayScenarioIcon, RotateIcon, CloseIcon } from './LinearIcons';
 import type { BenchmarkResult } from '../types';
 
@@ -12,6 +13,21 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
   const [totalRequests, setTotalRequests] = useState(30);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<BenchmarkResult | null>(null);
+
+  // Lock background window & body scrolling completely
+  useLockBodyScroll(isOpen);
+
+  // Handle Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   const runBenchmark = async () => {
     setLoading(true);
@@ -33,8 +49,13 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-in fade-in duration-150">
-      <div className="linear-surface-elevated rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col border border-white/10">
+    <div 
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto modal-backdrop-lock overscroll-contain animate-in fade-in duration-150"
+    >
+      <div className="linear-surface-elevated rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col border border-white/10 overscroll-contain">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3.5 bg-[#101114] border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
@@ -66,7 +87,7 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
                 max={30}
                 value={concurrency}
                 onChange={(e) => setConcurrency(Number(e.target.value))}
-                className="w-full bg-[#101114] border border-white/[0.08] rounded-md px-2.5 py-1.5 text-[#f7f8f8] font-mono text-xs focus:outline-none focus:border-[#5e6ad2]"
+                className="w-full bg-[#101114] border border-white/[0.08] rounded-md px-2.5 py-1.5 text-[#f7f8f8] font-mono text-xs focus:outline-none focus:border-[#3F9C96]"
               />
             </div>
             <div>
@@ -77,7 +98,7 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
                 max={100}
                 value={totalRequests}
                 onChange={(e) => setTotalRequests(Number(e.target.value))}
-                className="w-full bg-[#101114] border border-white/[0.08] rounded-md px-2.5 py-1.5 text-[#f7f8f8] font-mono text-xs focus:outline-none focus:border-[#5e6ad2]"
+                className="w-full bg-[#101114] border border-white/[0.08] rounded-md px-2.5 py-1.5 text-[#f7f8f8] font-mono text-xs focus:outline-none focus:border-[#3F9C96]"
               />
             </div>
           </div>
@@ -144,7 +165,7 @@ export const BenchmarkModal: React.FC<BenchmarkModalProps> = ({ isOpen, onClose 
                 </div>
                 <div className="flex justify-between text-[#8a8f98] pt-1 border-t border-white/[0.04] text-[10px]">
                   <span>Benchmark Artifact:</span>
-                  <span className="text-[#8b95e8]">benchmark_results.json</span>
+                  <span className="text-[#6ec4be]">benchmark_results.json</span>
                 </div>
               </div>
             </div>

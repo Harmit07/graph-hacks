@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 import { LockIcon, CheckIcon, CloseIcon, RotateIcon } from './LinearIcons';
 import type { IsolationReport } from '../types';
 
@@ -10,6 +11,9 @@ interface IsolationModalProps {
 export const IsolationModal: React.FC<IsolationModalProps> = ({ isOpen, onClose }) => {
   const [report, setReport] = useState<IsolationReport | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // Lock background window & body scrolling completely
+  useLockBodyScroll(isOpen);
 
   const fetchProof = async () => {
     setLoading(true);
@@ -27,18 +31,30 @@ export const IsolationModal: React.FC<IsolationModalProps> = ({ isOpen, onClose 
   useEffect(() => {
     if (isOpen) {
       fetchProof();
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        window.removeEventListener('keydown', handleKeyDown);
+      };
     }
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4 animate-in fade-in duration-150">
-      <div className="linear-surface-elevated rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col border border-white/10">
+    <div 
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto modal-backdrop-lock overscroll-contain animate-in fade-in duration-150"
+    >
+      <div className="linear-surface-elevated rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col border border-white/10 overscroll-contain">
         {/* Modal Header */}
         <div className="flex items-center justify-between px-5 py-3.5 bg-[#101114] border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 bg-white/[0.04] rounded-lg border border-white/[0.08] text-[#8b95e8]">
+            <div className="p-1.5 bg-white/[0.04] rounded-lg border border-white/[0.08] text-[#6ec4be]">
               <LockIcon size={14} />
             </div>
             <div>
@@ -58,7 +74,7 @@ export const IsolationModal: React.FC<IsolationModalProps> = ({ isOpen, onClose 
         <div className="p-5 space-y-3.5 text-xs overflow-y-auto max-h-[75vh]">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-10 space-y-2 text-[#8a8f98]">
-              <RotateIcon size={18} className="text-[#5e6ad2] animate-spin" />
+              <RotateIcon size={18} className="text-[#3F9C96] animate-spin" />
               <p>Auditing FalkorDB multi-tenant keyspace boundaries...</p>
             </div>
           ) : report ? (
@@ -76,7 +92,7 @@ export const IsolationModal: React.FC<IsolationModalProps> = ({ isOpen, onClose 
 
               {/* Strategy Details */}
               <div className="p-3 bg-[#08090a] border border-white/[0.06] rounded-lg space-y-1 font-mono text-[11px]">
-                <div className="text-[#8a8f98]">Isolation Mode: <span className="text-[#8b95e8]">{report.falkordb_keyspace_strategy}</span></div>
+                <div className="text-[#8a8f98]">Isolation Mode: <span className="text-[#6ec4be]">{report.falkordb_keyspace_strategy}</span></div>
                 <div className="text-[#8a8f98]">Tenant 1 Graph: <span className="text-[#d0d6e0]">{report.acme_graph}</span> (Payments Domain)</div>
                 <div className="text-[#8a8f98]">Tenant 2 Graph: <span className="text-[#d0d6e0]">{report.globex_graph}</span> (Lakehouse Domain)</div>
               </div>
